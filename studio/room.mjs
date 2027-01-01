@@ -1,7 +1,7 @@
 import { escapeText, image, pixel } from './art.mjs';
 import { skyline } from './skyline.mjs';
 
-function architecture(weather) {
+function architecture(weather, daylight, temperature) {
   return `<defs>
   <clipPath id="room"><rect width="240" height="116" rx="4"/></clipPath>
   <clipPath id="window"><path d="M11 14h58v43H11z"/></clipPath>
@@ -28,12 +28,14 @@ function architecture(weather) {
 <ellipse cx="40" cy="35" rx="57" ry="57" fill="url(#blue)"/>
 <path fill="#13152c" d="M6 10h68v53H6z"/><path fill="#4a4874" d="M7 10h66v51H7z"/>
 <path fill="#716491" d="M7 10h66v1H7zM7 11h1v48H7z"/><path fill="#202039" d="M9 12h62v47H9z"/>
-<g clip-path="url(#window)"><g transform="translate(11 14)">${skyline(weather)}</g></g>
+<g clip-path="url(#window)"><g transform="translate(11 14)">${skyline(weather, daylight)}</g></g>
 <path fill="#21213c" d="M39 14h2v43h-2zM11 35h58v2H11z"/>
 <path fill="#7679b4" d="M11 34h28v1H11zM41 34h28v1H41zM38 14h1v20h-1zM38 37h1v20h-1zM10 57h60v1H10z"/>
 <path fill="#a6baff" opacity=".16" d="M12 15h10L12 30zM42 15h7l-7 11zM44 56l14-18h3L47 56zM64 15h4L53 34h-4z"/>
 <path fill="#10152c" d="M4 60h72v4H4z"/><path fill="#7e5971" d="M4 59h72v3H4z"/>
 <path fill="#b6a2d8" d="M4 59h72v1H4z"/><path fill="#211831" opacity=".68" d="M8 64h64l-5 3H13z"/>
+<path fill="#47476d" d="M42 50h26v9H42z"/><path fill="#10192b" d="M43 51h24v8H43z"/>
+${pixel(`NYC ${temperature}°F`,55,53,.5,'#97ffd5',true)}
 <path fill="#9299f8" opacity=".075" d="M10 64h52L26 98H0V79zM0 99h26L4 115H0z"/>`;
 }
 
@@ -189,8 +191,8 @@ ${bulbs.map(([x,y], i) => `<g transform="translate(${x} ${y})">
 <circle cy="4" r="7" fill="url(#halo)"/><path fill="#fbab62" d="M-1 3h3v3h-3z"/><path fill="#fff2a1" d="M-1 3h2v2h-2z"/></g></g>`).join('')}`;
 }
 
-export function room({ weather, commits, languages }) {
-  return image('Luke Xu’s studio · durque on the monitor · ' + languages.join(', ') + ' on the shelf', 116,
+export function room({ weather, temperature, daylight, commits, languages }) {
+  return image(`Luke Xu’s studio · NYC ${temperature}°F · durque on the monitor · ${languages.join(', ')} on the shelf`, 116,
     `<style>
     @keyframes glimmer { 0%,100% {opacity:1} 40% {opacity:.79} 44% {opacity:.96} 48% {opacity:.82} }
     @keyframes vapor { 0% {opacity:0} 30% {opacity:.9} 100% {opacity:0;transform:translate(-1px,-6px)} }
@@ -207,7 +209,7 @@ export function room({ weather, commits, languages }) {
     .sleep {animation:dream 3.6s steps(12) infinite}
     </style>
 <g clip-path="url(#room)" shape-rendering="crispEdges">
-${architecture(weather)}
+${architecture(weather, daylight, temperature)}
 ${lights()}
 ${sign()}
 ${shelves(languages)}
