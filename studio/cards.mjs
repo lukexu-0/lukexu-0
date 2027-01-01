@@ -20,13 +20,11 @@ ${body}`, { description });
 }
 
 export function about({followers, repos}) {
-  return panel('About Luke Xu · @lukexu-0', 234, `${caption('ABOUT')}
+  return panel('About Luke Xu · @lukexu-0', 168, `${caption('ABOUT')}
 <text class="title" x="37" y="100">Luke Xu</text>
 <text class="mono" x="205" y="98">@lukexu-0</text>
-<text x="38" y="139">I build backend systems in Java. Right now I’m working on</text>
-<text x="38" y="168">how to resume a workflow after a crash.</text>
-<text class="mono" x="38" y="205">Since 2024 · ${format(followers)} follower${followers === 1 ? '' : 's'} · ${format(repos)} public repo${repos === 1 ? '' : 's'}</text>
-<g transform="translate(774 45)">
+<text class="mono" x="38" y="134">Since 2024 · ${format(followers)} follower${followers === 1 ? '' : 's'} · ${format(repos)} public repo${repos === 1 ? '' : 's'}</text>
+<g transform="translate(810 30) scale(.75)" shape-rendering="crispEdges">
   <path fill="#0a101c" d="M6 6h144v144H6z"/><path fill="#c5d3e9" d="M0 0h144v144H0z"/>
   <path fill="#1b2537" d="M4 4h136v136H4z"/><path fill="#efefef" d="M10 10h124v124H10z"/>
   <path fill="#70d481" d="M42 22h20v40H22V42h20zM82 22h20v20h20v20H82zM62 62h20v20H62zM22 82h100v40H82v-20H62v20H22z"/>
