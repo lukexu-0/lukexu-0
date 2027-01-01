@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="255" viewBox="0 0 960 255" role="img">
+<title>Featured project: durque</title>
+<rect x="1" y="1" width="958" height="253" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
+<style>
+  text {font: 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #d4ddeb}
+  .title {font-size: 36px; font-weight: 750; fill: #edf4ff}
+  .mono {font: 18px ui-monospace, Menlo, Consolas, monospace; fill: #abbaD0}
+</style>
+<path transform="translate(38 32) scale(2.55)" fill="#76e6aa" d="M0 0h1v1h-1ZM0 6h1v1h-1ZM1 1h1v1h-1ZM1 5h1v1h-1ZM2 2h1v1h-1ZM2 4h1v1h-1ZM3 3h1v1h-1ZM9 0h1v7h-1ZM10 0h1v1h-1ZM10 3h1v1h-1ZM11 0h1v1h-1ZM11 3h1v1h-1ZM12 0h1v1h-1ZM12 3h1v1h-1ZM13 1h1v2h-1ZM15 0h1v7h-1ZM16 0h1v1h-1ZM16 3h1v1h-1ZM17 0h1v1h-1ZM17 3h1v2h-1ZM18 0h1v1h-1ZM18 3h1v1h-1ZM18 5h1v1h-1ZM19 1h1v2h-1ZM19 6h1v1h-1ZM21 1h1v5h-1ZM22 0h1v1h-1ZM22 6h1v1h-1ZM23 0h1v1h-1ZM23 6h1v1h-1ZM24 0h1v1h-1ZM24 6h1v1h-1ZM25 1h1v5h-1ZM27 5h1v1h-1ZM28 6h1v1h-1ZM29 0h1v1h-1ZM29 6h1v1h-1ZM30 0h1v6h-1ZM31 0h1v1h-1ZM33 0h1v7h-1ZM34 0h1v1h-1ZM34 3h1v1h-1ZM34 6h1v1h-1ZM35 0h1v1h-1ZM35 3h1v1h-1ZM35 6h1v1h-1ZM36 0h1v1h-1ZM36 3h1v1h-1ZM36 6h1v1h-1ZM37 0h1v1h-1ZM37 6h1v1h-1ZM39 1h1v5h-1ZM40 0h1v1h-1ZM40 6h1v1h-1ZM41 0h1v1h-1ZM41 6h1v1h-1ZM42 0h1v1h-1ZM42 6h1v1h-1ZM43 1h1v1h-1ZM43 5h1v1h-1ZM45 0h1v1h-1ZM46 0h1v1h-1ZM47 0h1v7h-1ZM48 0h1v1h-1ZM49 0h1v1h-1Z"/>
+<g transform="translate(38 76)">
+  <rect width="144" height="144" fill="#1a3052" rx="10"/>
+  <defs><g id="slab" transform="scale(3)" shape-rendering="crispEdges">
+    <path fill="#2465ad" d="M8 8h32v5h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-4v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H8z"/>
+    <path fill="#418edb" d="M8 8h16v12h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H8z"/>
+    <path fill="currentColor" d="M8 8h2V7h2V6h2V5h2V4h2V3h2V2h2V1h4v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-4v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H8z"/>
+    <path fill="#bdf6ff" d="M11 11h2v1h-2zM15 13h2v1h-2z"/>
+  </g></defs>
+  <use href="#slab" y="66" color="#519fe2"/><use href="#slab" y="42" color="#72c8ff"/>
+  <style>@keyframes lift { 50% {transform: translateY(-6px)} }</style>
+  <g style="animation:lift 4.5s steps(4) infinite"><use href="#slab" y="16" color="#86eff2"/>
+    <path fill="#156787" d="M51 40h9v6h6v6h9v-6h6v-6h6v-6h-9v6h-6v6h-6v-6h-6v-6h-9z"/>
+  </g>
+</g>
+<text class="title" x="212" y="102">durque</text>
+<path fill="none" stroke="#76e6aa" stroke-width="4" d="M890 54l24-24m-22 0h22v22"/>
+<text x="213" y="141">Durable workflows for Spring Boot, backed by PostgreSQL.</text>
+<text x="213" y="171">Run jobs in your app without a separate coordinator.</text>
+<circle cx="221" cy="210" r="8" fill="#ef995e"/><text class="mono" x="239" y="216">Java</text>
+<path fill="#ffd278" d="M345 199l3 7h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z"/>
+<text class="mono" x="366" y="216">0</text>
+<style>@media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+</svg>
