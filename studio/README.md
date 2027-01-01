@@ -1,1 +1,1 @@
-[Weather data by Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); weather conditions are interpreted as pixel art.
+Hourly forecast from the National Weather Service for Central Park; weather conditions are interpreted as pixel art.

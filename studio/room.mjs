@@ -1,4 +1,4 @@
-import { escapeText, heading, image, pixel, small, smallWidth } from './art.mjs';
+import { escapeText, heading, image, small } from './art.mjs';
 import { skyline } from './skyline.mjs';
 
 // Walk the integer grid between two corners of a filled shape.
@@ -55,7 +55,7 @@ ${['#171a32','#1b1e37','#20223d','#242642','#292b48','#2d2f4d','#303251','#2f315
 <path fill="#665386" d="M64 97h110${stairs(15,12)}H50${stairs(14,-12)}z"/>
 <path fill="#372e54" d="M66 98h106${stairs(11,10)}H55${stairs(11,-10)}z"/>
 <path fill="#a17078" d="M56 109${'h2v1h-2z m4 0'.repeat(32)}h2v1h-2z"/>
-${glow(40,35,57,57,'#8a99ff',.07)}
+${glow(40,35,57,57,'#8a99ff',.056)}
 <path fill="#13152c" d="M6 10h68v53H6z"/><path fill="#4a4874" d="M7 10h66v51H7z"/>
 <path fill="#716491" d="M7 10h66v1H7zM7 11h1v48H7z"/><path fill="#202039" d="M9 12h62v47H9z"/>
 <g clip-path="url(#window)"><g transform="translate(11 14)">${skyline(weather, daylight)}</g></g>
@@ -66,7 +66,7 @@ ${glow(40,35,57,57,'#8a99ff',.07)}
 <path fill="#b6a2d8" d="M4 59h72v1H4z"/><path fill="#211831" opacity=".68" d="M8 64h64${stairs(-5,3)}H13${stairs(-5,-3)}z"/>
 <path fill="#47476d" d="M29 50h39v9H29z"/><path fill="#10192b" d="M30 51h37v8H30z"/>
 ${small(`NYC ${temperature}°F`,48,52,'#97ffd5',true)}
-<path fill="#9299f8" opacity=".075" d="M10 64h52${stairs(-36,34)}H0V79${stairs(10,-15)}zM0 99h26${stairs(-22,16)}H0z"/>`;
+<path fill="#9299f8" opacity=".06" d="M10 64h52${stairs(-36,34)}H0V79${stairs(10,-15)}zM0 99h26${stairs(-22,16)}H0z"/>`;
 }
 
 function sign() {
@@ -79,48 +79,27 @@ ${heading('LUKE XU',120,12,'#b66a46',true)}
 ${heading('LUKE XU',120,11,'#fff0b4',true)}`;
 }
 
-function prefix(text, limit) {
-  let width = -1, end = 0;
-  for (const letter of text) {
-    width += smallWidth(letter) + 1;
-    if (width > limit) break;
-    end += letter.length;
-  }
-  return text.slice(0,end);
-}
-
-// Drop conventional-commit scopes on the monitor, but keep the full log in desc.
-function excerpt(subject) {
-  const message = subject.replace(/^([\w-]+)\([^)]+\)(!?):/, '$1$2:').toUpperCase();
-  let first = prefix(message,46);
-  if (first === message) return [first, ''];
-  const space = message.lastIndexOf(' ',first.length);
-  if (space > 0) first = first.slice(0,space);
-  const rest = message.slice(first.length).trimStart();
-  const second = prefix(rest,64);
-  return [first, second === rest ? second : prefix(second,58).trimEnd() + '…'];
-}
-
 function terminal(commits) {
   const rows = commits.map(({sha, subject}, i) => {
-    const [first, second] = excerpt(subject);
-    const y = 39 + i * 12;
-    return small(sha.slice(0,4),88,y,'#ffbe70') + small(first,106,y,'#84ebc5') +
-      small(second,88,y+6,'#84ebc5');
+    // Keep 30 characters, including the ellipsis when the subject overflows.
+    const excerpt = subject.replace(/^(.{29}).{2,}$/su, '$1…');
+    return `<text x="89" y="${41 + i * 4}"><tspan fill="#ffbe70">${escapeText(sha)}</tspan><tspan x="102">${escapeText(excerpt)}</tspan></text>`;
   }).join('\n');
-  const pause = commits.map((_, i) => `${100*i/commits.length}%,${100*(i+.75)/commits.length}% {transform:translateY(-${12*i}px)}`).join('\n');
+  const distance = 4 * commits.length;
   return `${glow(120,47,54,38,'#49ffd0',.04)}
 <path fill="#111328" d="M83 29h74v38H83zM116 66h8v5h-8zM110 71h20v1h-20z"/>
 <path fill="#525875" d="M84 28h72v37H84zM116 68h2v3h-2zM111 70h18v1h-18z"/>
 <path fill="#9394ac" d="M84 28h72v1H84zM84 29h1v35h-1z"/>
 <path fill="#242a42" d="M85 29h70v36H85z"/><path fill="#0b172a" d="M87 31h66v31H87z"/>
-<path fill="#1d3547" d="M87 31h66v7H87z"/><path fill="#ff7772" d="M89 33h2v2h-2z"/>
-<path fill="#ffd680" d="M92 33h2v2h-2z"/><path fill="#83efad" d="M95 33h2v2h-2z"/>
-${small('DURQUE LOG',126,32,'#caf2f1',true)}
-<clipPath id="console"><path d="M87 38h66v24H87z"/></clipPath>
-<defs><g id="history">${rows}</g></defs>
-<style>@keyframes log { ${pause} to {transform:translateY(-${12*commits.length}px)} }</style>
-<g clip-path="url(#console)"><g style="animation:log ${4*commits.length}s steps(12) infinite"><use href="#history"/><use href="#history" y="${12*commits.length}"/></g></g>
+<path fill="#1d3547" d="M87 31h66v5H87z"/><path fill="#ff7772" d="M89 33h2v1h-2z"/>
+<path fill="#ffd680" d="M92 33h2v1h-2z"/><path fill="#83efad" d="M95 33h2v1h-2z"/>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="2.65" fill="#84ebc5" shape-rendering="auto">
+  <text x="124" y="34.5" text-anchor="middle" fill="#caf2f1">durque ~ git log --oneline</text>
+  <clipPath id="console"><path d="M87 36h66v26H87z"/></clipPath>
+  <defs><g id="history">${rows}</g></defs>
+  <style>@keyframes log { to { transform: translateY(-${distance}px) } }</style>
+  <g clip-path="url(#console)"><g style="animation:log ${2 * commits.length}s linear infinite"><use href="#history"/><use href="#history" y="${distance}"/></g></g>
+</g>
 <path class="led" fill="#8affcd" d="M150 63h2v1h-2z"/>`;
 }
 
@@ -145,11 +124,18 @@ function desk() {
 <path fill="#b06c47" d="M70 52h13v1H70zM75 53h2v2h-2z"/>
 <g class="light">${glow(76,51,24,28,'#ffbf6a',.058)}
 <path fill="#ffbc61" opacity=".135" d="M70 53h13${stairs(4,19)}H60${stairs(10,-19)}z"/></g>
-<path fill="#a37367" d="M159 64h9v7h-1v1h-7v-1h-1zM168 65h3v1h1v3h-1v1h-3v-1h2v-3h-2z"/>
-<path fill="#fed3a1" d="M159 64h8v6h-7v-1h-1zM168 65h3v1h-3zM171 66h1v2h-1z"/>
-<path fill="#fff7c9" d="M159 64h9v1h-9zM160 65h1v4h-1z"/>
-<path fill="#dd7257" d="M162 66h1v1h1v-1h1v2h-1v1h-1v-1h-1z"/>
-<g fill="#ffe8d2" opacity=".5"><path class="steam" d="M161 62h1v2h-1z"/><path class="steam" style="animation-delay:-1.4s" d="M163 61h1v2h-1z"/><path class="steam" style="animation-delay:-.7s" d="M165 62h1v2h-1z"/></g>
+<g transform="translate(158 55)">
+  <title>Luckin Coffee</title>
+  <path fill="#102988" d="M1 3h13v7h-1v5h-1v2H3v-2H2v-5H1z"/>
+  <path fill="#1145d2" d="M1 3h12v7h-1v5h-1v1H3v-1H2v-5H1z"/>
+  <path fill="#4984ff" d="M1 4h1v6H1zM2 10h1v4H2z"/>
+  <path fill="#adbfe2" d="M0 1h15v2H0z"/>
+  <path fill="#fffaf0" d="M2 0h11v1h1v1H0V1h2z"/>
+  <path fill="#fff" d="M2 4h1v2h1v1h1V4h1v4h1v1H5V8H3V7H2zM12 5h1v2h-1v1h-1v1H9V6h1v1h2z"/>
+  <path fill="#fff" d="M6 9h4v1h1V9h2v1h-1v1h-2v3h1v2H7v-4H6v1H3v-2h2v-1h1z"/>
+  <path fill="#1145d2" d="M6 10h1v1H6z"/>
+  <g fill="#ffe8d2" opacity=".5"><path class="steam" d="M5 -2h1v2H5z"/><path class="steam" style="animation-delay:-1.4s" d="M7 -3h1v2H7z"/><path class="steam" style="animation-delay:-.7s" d="M9 -2h1v2H9z"/></g>
+</g>
 <path fill="#18172d" d="M104 101h32v2h-32zM117 89h5v11h-5zM105 99h29v2h-29zM106 101h3v3h-3zM130 101h3v3h-3z"/>
 <path fill="#626589" d="M118 90h2v8h-2zM108 98h24v2h-24z"/>
 <path fill="#121529" d="M102 85h23V70h2v-2h8v2h2v15h-2v4h-3v2h-29v-1h-2v-4h1z"/>
@@ -212,39 +198,39 @@ function greenery() {
 }
 
 function bowl() {
-  return `<g transform="translate(137 99)">
-<path fill="#21182f" opacity=".7" d="M-1 13h33v2h-4v1H3v-1h-4z"/>
-<path fill="#25182d" d="M5 0h21v1h3v4h-1v2h1v3h1v3h1v2H0v-2h1v-3h1V7h1V5H2V1h3z"/>
-<path fill="#a33343" d="M4 4h23v3h1v3h1v4H2v-4h1V7h1z"/>
-<path fill="#db514a" d="M3 7h1v3H3v3H2v-3h1zM1 14h29v1H1z"/>
-<path fill="#ff9a63" d="M3 2h25v2h-2v1H5V4H3zM2 14h5v1H2z"/>
-<path fill="#275472" d="M5 1h21v1h1v1H4V2h1z"/>
-<path fill="#70dbe0" d="M6 2h19v2H6z"/><path fill="#edffea" d="M7 2h7v1H7zM19 3h3v1h-3z"/>
-${pixel('SOUP',15,6,'#fff6d6',true)}
+  return `<g transform="translate(6 101)">
+<path fill="#21182f" opacity=".7" d="M-1 10h26v2h-3v1H2v-1h-3z"/>
+<path fill="#25182d" d="M4 0h16v1h2v3h-1v1h1v3h1v2h1v2H0v-2h1V8h1V5h1V4H2V1h2z"/>
+<path fill="#a33343" d="M4 4h16v1h1v3h1v3H2V8h1V5h1z"/>
+<path fill="#db514a" d="M3 6h1v3H3v2H2V8h1zM1 11h22v1H1z"/>
+<path fill="#ff9a63" d="M3 2h18v2H3zM2 11h4v1H2z"/>
+<path fill="#275472" d="M4 1h16v1h1v1H3V2h1z"/>
+<path fill="#70dbe0" d="M4 2h16v1H4z"/><path fill="#edffea" d="M5 2h5v1H5zM15 2h2v1h-2z"/>
+${small('SOUP',12,5,'#fff6d6',true)}
 </g>`;
 }
 
 function sleepingHead() {
-  return `<path fill="#0c1021" d="M11 1H22V2H25V4H28V5H30V7H31V9H32V13H33V18H32V20H30V21H26V20H23V21H21V22H12V21H10V20H7V21H3V20H1V18H0V13H1V9H2V7H3V5H5V4H8V2H11Z"/>
-<path fill="#242b43" d="M11 2H22V3H25V5H28V10H27V15H28V17H26V19H23V20H10V19H7V17H5V15H6V10H5V5H8V3H11Z"/>
-<path fill="#465371" d="M11 2H22V3H25V5H22V4H12V5H8V3H11Z"/>
-<path fill="#8291b4" d="M11 2h7v1h-7zM8 3h3v1H8z"/>
+  return `<path fill="#0c1021" d="M10 1H19V2H22V3H24V4H26V6H27V8H28V11H29V15H28V17H26V18H23V17H20V18H18V19H11V18H9V17H6V18H3V17H1V15H0V11H1V8H2V6H3V4H5V3H7V2H10Z"/>
+<path fill="#242b43" d="M10 2H19V3H22V4H24V9H23V13H24V15H22V16H20V17H9V16H7V15H5V13H6V9H5V4H7V3H10Z"/>
+<path fill="#465371" d="M10 2H19V3H22V4H19V3H11V4H7V3H10Z"/>
+<path fill="#8291b4" d="M10 2h6v1h-6zM7 3h3v1H7z"/>
 <g id="soup-side">
-  <path fill="#151b30" d="M5 5H9V6H8V10H7V15H6V19H5V20H3V19H2V17H1V13H2V9H3V7H4V6H5Z"/>
-  <path fill="#3f4d6c" d="M5 5H9V6H7V7H6V9H5V13H4V16H3V14H2V9H3V7H4V6H5Z"/>
-  <path fill="#69799f" d="M5 5h3v1H5v1H4v2H3V7h1V6h1z"/>
-  <path fill="#b85834" d="M8 12H13V18H12V19H9V18H7V14H8Z"/>
-  <path fill="#ed9048" d="M8 12h5v3h-3v2H8zM9 6h4v1h1v1H8V7h1z"/>
-  <path fill="#ffba69" d="M9 6h3v1H9zM8 12h2v1H8z"/>
-  <path fill="#606c85" d="M8 9h6v2h-1v1H9v-1H8z"/>
-  <path fill="#080c18" d="M8 10h1v1h4v-1h1v1h-1v1H9v-1H8z"/>
+  <path fill="#151b30" d="M5 4H8V5H7V9H6V13H5V16H4V17H3V16H2V14H1V11H2V8H3V6H4V5H5Z"/>
+  <path fill="#3f4d6c" d="M5 4H8V5H6V6H5V8H4V12H3V14H2V8H3V6H4V5H5Z"/>
+  <path fill="#69799f" d="M5 4h2v1H5v1H4v2H3V6h1V5h1z"/>
+  <path fill="#b85834" d="M7 10H12V15H10V16H8V15H6V12H7Z"/>
+  <path fill="#ed9048" d="M7 10h5v3H9v1H7zM8 5h3v1h1v1H7V6h1z"/>
+  <path fill="#ffba69" d="M8 5h2v1H8zM7 10h2v1H7z"/>
+  <path fill="#606c85" d="M7 8h5v1h-1v1H8V9H7z"/>
+  <path fill="#080c18" d="M7 8h1v1h3V8h1v1h-1v1H8V9H7z"/>
 </g>
-<use href="#soup-side" transform="translate(33 0) scale(-1 1)"/>
-<path fill="#c5cce1" d="M14 2H19V6H18V10H19V12H21V13H23V15H24V18H23V20H21V21H12V20H10V18H9V15H10V13H12V12H14V10H15V6H14Z"/>
-<path fill="#fff3db" d="M14 2H18V5H17V7H18V11H19V13H21V14H23V18H21V19H18V20H15V19H11V18H10V15H11V14H13V13H14V11H15V6H14Z"/>
-<path fill="#0b1020" d="M14 14H19V15H20V16H19V17H18V18H15V17H14V16H13V15H14Z"/>
-<path fill="#697892" d="M14 14h3v1h-3z"/>
-<path fill="#463646" d="M13 17h1v1h2v1h-2v-1h-1zM19 17h1v1h-1v1h-2v-1h2z"/>`;
+<use href="#soup-side" transform="translate(29 0) scale(-1 1)"/>
+<path fill="#c5cce1" d="M12 2H17V5H16V9H17V10H18V11H20V13H21V16H19V17H18V18H11V17H10V16H8V13H9V11H11V10H12V9H13V5H12Z"/>
+<path fill="#fff3db" d="M12 2H16V4H15V7H16V10H17V11H18V12H20V15H19V16H16V17H13V16H10V15H9V13H10V12H12V11H13V5H12Z"/>
+<path fill="#0b1020" d="M12 12H17V13H18V14H17V15H16V16H13V15H12V14H11V13H12Z"/>
+<path fill="#697892" d="M12 12h3v1h-3z"/>
+<path fill="#463646" d="M11 15h1v1h2v1h-2v-1h-1zM17 15h1v1h-1v1h-2v-1h2z"/>`;
 }
 
 function soup() {
@@ -254,35 +240,37 @@ function soup() {
 <path fill="#388885" d="M3 20h56v1h2v2h2v1h-2v2h-3v1H6v-1H3v-2H1v-2h2z"/>
 <path fill="#79cfaf" d="M2 21h5v1H2zM1 22h3v2H1zM30 24h20v1H30zM54 23h8v1h-8z"/>
 <path fill="#24606d" d="M5 25h24v1H5zM33 25h9v1h-9zM52 25h7v1h-7z"/>
+<g transform="translate(4 4)">
 <g class="tail">
-  <path fill="#0d1225" d="M48 13H54V15H57V14H59V13H61V12H64V11H66V16H65V18H64V20H62V21H60V22H52V21H48Z"/>
-  <path fill="#293149" d="M50 15H54V16H58V15H61V20H59V21H52V20H50Z"/>
-  <path fill="#52617d" d="M53 15h4v-1h3v2h-3v1h-4z"/>
-  <path fill="#b2bed6" d="M59 14h2v-1h3v-1h1v4h-1v2h-1v1h-2v1h-2v-2h1v-2h-1z"/>
-  <path fill="#fff2d8" d="M60 14h2v-1h3v2h-1v2h-2v-1h-2z"/>
+  <path fill="#0d1225" d="M41 11H46V13H48V12H50V11H52V10H54V9H56V14H55V16H54V17H52V18H50V19H44V18H41Z"/>
+  <path fill="#293149" d="M42 13H46V14H49V13H52V17H50V18H44V17H42Z"/>
+  <path fill="#52617d" d="M45 13h3v-1h3v2h-3v1h-3z"/>
+  <path fill="#b2bed6" d="M50 12h2v-1h2v-1h1v4h-1v2h-2v1h-2v-2h1v-1h-1z"/>
+  <path fill="#fff2d8" d="M51 12h2v-1h2v2h-1v1h-3z"/>
 </g>
 <g class="breathing">
-  <path fill="#0d1225" d="M22 9H26V7H29V5H33V4H40V5H44V6H48V7H51V9H53V11H54V14H55V19H53V21H50V22H44V23H29V24H22Z"/>
-  <path fill="#21283e" d="M25 9H28V7H31V6H34V5H40V6H44V7H48V8H50V10H52V12H53V15H54V18H52V20H49V21H32V22H25Z"/>
-  <path fill="#394560" d="M28 8H31V6H34V5H40V6H44V7H48V8H50V10H52V13H50V11H46V10H43V9H39V10H37V9H34V11H32V10H28Z"/>
-  <path fill="#647398" d="M30 7h3V5h7v1h4v1h-7V6h-3v2h-4zM46 7h2v1h2v1h-3V8h-1z"/>
-  <path fill="#12192c" d="M39 17h2v-2h3v-1h5v1h-4v1h-2v2h-2v2h-2zM50 15h2v3h-2z"/>
-  <path fill="#b0bed9" d="M27 7H32V9H35V11H36V14H38V17H37V19H35V21H32V22H27Z"/>
-  <path fill="#fff0d5" d="M28 8H32V10H34V12H35V15H36V17H34V19H32V20H28Z"/>
+  <path fill="#0d1225" d="M19 8H22V6H25V4H28V3H34V4H38V5H41V6H43V8H45V10H46V12H47V16H45V18H42V19H37V20H25V21H19Z"/>
+  <path fill="#21283e" d="M21 8H24V6H27V5H29V4H34V5H38V6H41V7H42V9H44V11H45V13H46V15H44V17H41V18H27V19H21Z"/>
+  <path fill="#394560" d="M24 7H27V5H29V4H34V5H38V6H41V7H42V9H44V11H42V10H39V9H36V8H33V9H31V8H29V10H27V9H24Z"/>
+  <path fill="#647398" d="M26 6h2V4h6v1h4v1h-6V5h-3v2h-3zM39 6h2v1h1v1h-2V7h-1z"/>
+  <path fill="#12192c" d="M33 15h2v-2h2v-1h5v1h-4v1h-2v2h-1v1h-2zM42 13h2v2h-2z"/>
+  <path fill="#b0bed9" d="M23 6H27V8H30V10H31V12H33V15H32V16H30V18H27V19H23Z"/>
+  <path fill="#fff0d5" d="M24 7H27V9H29V11H30V13H31V15H29V16H27V17H24Z"/>
 </g>
-<path fill="#9b482f" d="M25 18h7v2h3v2h-3v1h-7zM40 19h4v-2h6v3h-2v1h-8z"/>
-<path fill="#e78a43" d="M27 19h4v1h2v1h-6zM41 19h3v-1h4v1h-2v1h-5z"/>
-<path fill="#b4bed6" d="M37 20h2v-1h3v1h1v2h-7v-1h1z"/><path fill="#fff1d7" d="M37 20h4v1h-4z"/>
+<path fill="#9b482f" d="M21 15h6v2h3v2h-3v1h-6zM34 16h3v-1h6v2h-2v1h-7z"/>
+<path fill="#e78a43" d="M23 16h3v1h2v1h-5zM35 16h3v-1h3v1h-2v1h-4z"/>
+<path fill="#b4bed6" d="M32 17h1v-1h3v1h1v2h-6v-1h1z"/><path fill="#fff1d7" d="M32 17h3v1h-3z"/>
 <g id="soup-paw">
-  <path fill="#101427" d="M7 18h7v2h2v4h-1v1H5v-1H4v-3h1v-1h2z"/>
-  <path fill="#c56637" d="M6 19h7v3H5v-2h1z"/>
-  <path fill="#c0c9de" d="M6 21h7v1h2v2H5v-2h1z"/>
-  <path fill="#fff3d9" d="M6 21h7v1h1v1h-2v-1h-1v1H9v-1H8v1H5v-1h1z"/>
+  <path fill="#101427" d="M6 15h6v2h2v3h-1v1H4v-1H3v-2h1v-1h2z"/>
+  <path fill="#c56637" d="M5 16h6v3H4v-2h1z"/>
+  <path fill="#c0c9de" d="M5 18h6v1h2v1H4v-1h1z"/>
+  <path fill="#fff3d9" d="M5 18h6v1h1v1h-2v-1H9v1H7v-1H6v1H4v-1h1z"/>
 </g>
-<use href="#soup-paw" transform="translate(34 0) scale(-1 1)"/>
+<use href="#soup-paw" transform="translate(29 0) scale(-1 1)"/>
 ${sleepingHead()}
-<g class="dream">${small('Z',10,-5,'#ced6ff')}</g>
-<g class="dream" style="animation-delay:-2.2s">${small('Z',6,-11,'#ced6ff')}</g>
+<g class="dream">${small('Z',8,-7,'#ced6ff')}</g>
+<g class="dream" style="animation-delay:-2.2s">${small('Z',4,-13,'#ced6ff')}</g>
+</g>
 </g>`;
 }
 
@@ -296,7 +284,7 @@ ${bulbs.map(([x,y], i) => `<g transform="translate(${x} ${y})">
 }
 
 export function room({ weather, temperature, daylight, commits, languages }) {
-  return image(`Luke Xu’s studio · NYC ${temperature}°F · durque on the monitor · ${languages.join(', ')} on the shelf · Soup the Bernese mountain dog asleep beside his bowl`, 116,
+  return image(`Luke Xu’s studio · NYC ${temperature}°F · durque on the monitor · ${languages.join(', ')} on the shelf · Soup the Bernese mountain dog asleep on his bed`, 116,
     `<style>
     @keyframes glimmer { 0%,100% {opacity:1} 40% {opacity:.79} 44% {opacity:.96} 48% {opacity:.82} }
     @keyframes vapor { 0% {opacity:0} 33% {opacity:.9} 100% {opacity:0;transform:translateY(-6px)} }
@@ -322,5 +310,5 @@ ${terminal(commits)}
 ${desk()}
 ${bowl()}
 ${soup()}
-</g>`, commits.map(({sha, subject}) => `${sha} ${subject}`).join('\n'));
+</g>`, { grid: 240, description: commits.map(({sha, subject}) => `${sha} ${subject}`).join('\n') });
 }

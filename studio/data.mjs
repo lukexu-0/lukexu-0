@@ -2,7 +2,10 @@ const user = 'lukexu-0';
 const repo = `/repos/${user}/durque`;
 
 async function request(url, source, html = false) {
-  const headers = { 'Accept-Language': 'en' };
+  const headers = {
+    'Accept-Language': 'en',
+    'User-Agent': 'lukexu-0 profile (https://github.com/lukexu-0/lukexu-0)',
+  };
   if (url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
@@ -68,28 +71,32 @@ async function project() {
   return { stars, languages, commits };
 }
 
-// Open-Meteo uses the WMO weather interpretation codes.
+// NWS icon codes, grouped into the room's four weather types.
 function condition(code) {
-  if ([0, 1].includes(code)) return 'clear';
-  if ([2, 3, 45, 48].includes(code)) return 'cloud';
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return 'snow';
-  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(code)) return 'rain';
-  throw new Error('Invalid Open-Meteo weather code');
+  if (['skc', 'few', 'wind_skc', 'wind_few', 'hot', 'cold'].includes(code)) return 'clear';
+  if (['sct', 'bkn', 'ovc', 'wind_sct', 'wind_bkn', 'wind_ovc', 'dust', 'smoke', 'haze', 'fog'].includes(code)) return 'cloud';
+  if (['snow', 'rain_snow', 'rain_sleet', 'snow_sleet', 'snow_fzra', 'sleet', 'blizzard'].includes(code)) return 'snow';
+  if (['fzra', 'rain_fzra', 'rain', 'rain_showers', 'rain_showers_hi', 'tsra', 'tsra_sct', 'tsra_hi', 'tornado', 'hurricane', 'tropical_storm'].includes(code)) return 'rain';
+  throw new Error('Invalid NWS weather icon');
 }
 
 async function newYork() {
-  const { current } = await request(
-    'https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.0060' +
-      '&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit',
-    'Open-Meteo NYC',
+  const { properties } = await request(
+    'https://api.weather.gov/gridpoints/OKX/34,45/forecast/hourly',
+    'NWS Central Park hourly forecast',
   );
-  if (!Number.isFinite(current.temperature_2m) || ![0, 1].includes(current.is_day)) {
-    throw new Error('Missing NYC temperature or daylight data');
+  const period = properties?.periods?.[0];
+  const icon = typeof period?.icon === 'string' &&
+    period.icon.match(/\/land\/(?:day|night)\/([a-z_]+)/);
+  if (period?.temperatureUnit !== 'F' || !Number.isFinite(period.temperature) ||
+      typeof period.isDaytime !== 'boolean' || !icon) {
+    throw new Error('Missing NYC temperature or weather icon');
   }
+  const weather = condition(icon[1]);
   return {
-    weather: condition(current.weather_code),
-    daylight: Boolean(current.is_day),
-    temperature: Math.round(current.temperature_2m),
+    weather,
+    daylight: period.isDaytime,
+    temperature: Math.round(period.temperature),
   };
 }
 

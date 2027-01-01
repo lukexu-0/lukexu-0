@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="202" viewBox="0 0 960 202" role="img">
+<title>Featured project: Shipment Verification App</title>
+<rect x="1" y="-16" width="958" height="234" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
+<style>
+  text {font: 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #d4ddeb}
+  .title {font-size: 36px; font-weight: 750; fill: #edf4ff}
+  .mono {font: 18px ui-monospace, Menlo, Consolas, monospace; fill: #abbaD0}
+</style>
+<path stroke="#2b374c" stroke-width="2" d="M38 1H922"/>
+<g transform="translate(0 30)">
+<g transform="translate(38)">
+  <rect width="144" height="144" rx="10" fill="#3c2b31"/>
+  <g transform="scale(3)" shape-rendering="crispEdges">
+    <path fill="#c06a3e" d="M7 12h32v19h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-4v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H9v-1H7z"/>
+    <path fill="#ef984d" d="M7 12h16v26h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H9v-1H7z"/>
+    <path fill="#ffcd77" d="M7 12h2v-1h2v-1h2V9h2V8h2V7h2V6h2V5h4v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-4v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H9v-1H7z"/>
+    <path fill="#fff0ae" d="M13 9h2V8h2V7h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h-2v1h-2v1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2z"/>
+    <path fill="#f1b968" d="M29 18h2v-1h2v-1h2v6h-2v1h-2v1h-2z"/>
+    <path fill="#fff3d3" d="M10 21h2v1h2v1h2v1h2v1h2v7h-2v-1h-2v-1h-2v-1h-2v-1h-2z"/>
+    <path fill="#864635" d="M11 23h1v4h-1zM13 24h2v4h-2zM16 25h1v4h-1zM18 26h1v4h-1z"/>
+    <path fill="#154543" d="M30 24h8v1h2v2h2v2h1v8h-1v2h-2v2h-2v1h-8v-1h-2v-2h-2v-2h-1v-8h1v-2h2v-2h2z"/>
+    <path fill="#76e6aa" d="M31 25h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1h-6v-1h-2v-2h-2v-2h-1v-6h1v-2h2v-2h2z"/>
+    <path fill="#154543" d="M29 32h2v2h2v-2h2v-2h2v-1h2v3h-2v2h-2v2h-2v1h-2v-2h-2z"/>
+  </g>
+</g>
+<text class="title" x="212" y="26">Shipment Verification App</text>
+<text x="213" y="65">Matched Gmail shipment data to warehouse records for</text>
+<text x="213" y="95">$600,000+ in orders, recovering $10,000 in unreported losses.</text>
+<circle cx="221" cy="134" r="8" fill="#ffcf65"/><text class="mono" x="239" y="140">Python · FastAPI · PostgreSQL · React</text>
+</g>
+<style>@media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+</svg>

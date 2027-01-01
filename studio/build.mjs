@@ -1,11 +1,11 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { loadProfile } from './data.mjs';
 import { room } from './room.mjs';
-import { about, stats, project, activity } from './cards.mjs';
+import { about, project, shipment, tailoring, stats, activity } from './cards.mjs';
 
 const profile = await loadProfile();
 const directory = new URL('../assets/', import.meta.url);
-const renderers = { room, about, stats, durque: project, activity };
+const renderers = { room, about, durque: project, shipment, tailoring, stats, activity };
 await mkdir(directory, { recursive: true });
 for (const [name, render] of Object.entries(renderers)) {
   await writeFile(new URL(name + '.svg', directory), render(profile));

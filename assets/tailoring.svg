@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="202" viewBox="0 0 960 202" role="img">
+<title>Featured project: Resume Tailoring System</title>
+<rect x="1" y="-16" width="958" height="217" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
+<style>
+  text {font: 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #d4ddeb}
+  .title {font-size: 36px; font-weight: 750; fill: #edf4ff}
+  .mono {font: 18px ui-monospace, Menlo, Consolas, monospace; fill: #abbaD0}
+</style>
+<path stroke="#2b374c" stroke-width="2" d="M38 1H922"/>
+<g transform="translate(0 30)">
+<g transform="translate(38)">
+  <rect width="144" height="144" rx="10" fill="#30294d"/>
+  <g transform="scale(3)" shape-rendering="crispEdges">
+    <path fill="#8b80c6" d="M11 7h18v2h2v2h2v2h2v2h2v27H11z"/>
+    <path fill="#ede8ff" d="M9 5h18v8h8v27H9z"/>
+    <path fill="#c0b4f8" d="M27 5h2v2h2v2h2v2h2v2h-8z"/>
+    <path fill="#8972d4" d="M12 9h11v11H12zM12 23h19v2H12z"/>
+    <path fill="#f7f5ff" d="M16 10h3v1h1v3h-1v1h-3v-1h-1v-3h1zM15 16h5v1h2v3h-9v-3h2z"/>
+    <path fill="#aaa2d5" d="M12 28h19v2H12zM12 32h16v2H12zM12 36h9v1h-9z"/>
+    <style>@keyframes scan { 45%,65% {transform:translate(-3px,-3px)} }</style>
+    <g style="animation:scan 5s steps(3) infinite">
+      <path fill="#5e89cf" d="M33 35v-3h4v2h2v2h2v2h2v4h-4v-2h-2v-2h-2v-2h-2z"/>
+      <path fill="#a3ddff" d="M36 34h2v2h2v2h2v2h-2v-2h-2v-2h-2z"/>
+      <path fill="#30518a" d="M25 18h8v1h2v2h2v2h1v8h-1v2h-2v2h-2v1h-8v-1h-2v-2h-2v-2h-1v-8h1v-2h2v-2h2z"/>
+      <path fill="#75e0f5" d="M26 19h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1h-6v-1h-2v-2h-2v-2h-1v-6h1v-2h2v-2h2z"/>
+      <path fill="#ccf3ff" d="M26 21h6v2h2v2h1v5h-2v2h-2v1h-5v-2h-2v-2h-1v-5h2v-2h1z"/>
+      <path fill="#527fc0" d="M24 25h8v2h-8zM25 29h5v2h-5z"/>
+      <path fill="#fff" d="M26 21h4v1h-4zM24 22h2v2h-2z"/>
+    </g>
+  </g>
+</g>
+<text class="title" x="212" y="26">Resume Tailoring System</text>
+<text x="213" y="65">Matched saved experience to job descriptions and</text>
+<text x="213" y="95">tailored résumés, saving 200+ hours on applications.</text>
+<circle cx="221" cy="134" r="8" fill="#5099e1"/><text class="mono" x="239" y="140">TypeScript · React · SQLite · RAG</text>
+</g>
+<style>@media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+</svg>
