@@ -1,6 +1,4 @@
-[![Luke Xu’s pixel studio. A cat naps by the city window while my recent commits scroll across the monitor.](./assets/room.svg)](https://github.com/lukexu-0/durque/commits/main/)
-
-The window shows the weather in New York City. The monitor scrolls through my [latest commits](https://github.com/lukexu-0/durque/commits/main/), and each book on the shelf represents a language in [durque](https://github.com/lukexu-0/durque).
+[![Luke Xu’s pixel studio. Soup, a Bernese mountain dog, rests beside his bowl while my recent commits scroll across the monitor.](./assets/room.svg)](https://github.com/lukexu-0/durque/commits/main/)
 
 ![About Luke Xu, @lukexu-0. I build backend systems in Java. Right now I’m working on how to resume a workflow after a crash.](./assets/about.svg)
 
