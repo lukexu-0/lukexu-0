@@ -1,4 +1,4 @@
-[![Luke Xu’s pixel studio. Soup, a Bernese mountain dog, sleeps beside his bowl while my recent commits scroll across the monitor.](./assets/room.svg)](https://open-meteo.com/ "Weather data by Open-Meteo")
+![Luke Xu’s pixel studio. Soup, a Bernese mountain dog, sleeps beside his bowl while my recent commits scroll across the monitor.](./assets/room.svg "Weather data by Open-Meteo")
 
 ![About Luke Xu, @lukexu-0. I build backend systems in Java. Right now I’m working on how to resume a workflow after a crash.](./assets/about.svg)
 
