@@ -1,16 +1,42 @@
-import { escapeText, image, pixel } from './art.mjs';
+import { escapeText, heading, image, pixel, small, smallWidth } from './art.mjs';
 import { skyline } from './skyline.mjs';
+
+// Walk the integer grid between two corners of a filled shape.
+function stairs(dx, dy) {
+  const steps = Math.min(Math.abs(dx), Math.abs(dy));
+  let d = '', x = 0, y = 0;
+  for (let i = 1; i <= steps; i++) {
+    const u = Math.round(i * dx / steps), v = Math.round(i * dy / steps);
+    d += `h${u-x}v${v-y}`;
+    x = u;
+    y = v;
+  }
+  return d;
+}
+
+// Overlapping bands of flat color keep the light soft without subpixel shading.
+function glow(x, y, rx, ry, color, opacity) {
+  const bands = Math.min(6, rx);
+  let light = '';
+  for (let i = 1; i <= bands; i++) {
+    const w = Math.round(rx * i / bands), h = Math.round(ry * i / bands);
+    let outline = '', start = 0, r = w;
+    for (let row = 1; row <= h; row++) {
+      const next = row === h ? 0 : Math.round(w * Math.sqrt(1 - ((row + .5) / h) ** 2));
+      if (next === r) continue;
+      outline += `M${-r} ${start}h${r*2}V${row}H${-r}zM${-r} ${-start}h${r*2}V${-row}H${-r}z`;
+      start = row;
+      r = next;
+    }
+    light += `<path d="${outline}"/>`;
+  }
+  return `<g transform="translate(${x} ${y})" fill="${color}" fill-opacity="${opacity}">${light}</g>`;
+}
 
 function architecture(weather, daylight, temperature) {
   return `<defs>
-  <clipPath id="room"><rect width="240" height="116" rx="4"/></clipPath>
+  <clipPath id="room"><path d="M3 0h234v1h2v2h1v110h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2z"/></clipPath>
   <clipPath id="window"><path d="M11 14h58v43H11z"/></clipPath>
-  <linearGradient id="wall" x2="0" y2="1">
-    <stop stop-color="#161931"/><stop offset=".57" stop-color="#303251"/><stop offset="1" stop-color="#252740"/>
-  </linearGradient>
-  <radialGradient id="halo"><stop stop-color="#ffbf6a" stop-opacity=".31"/><stop offset="1" stop-color="#ff9656" stop-opacity="0"/></radialGradient>
-  <radialGradient id="screen"><stop stop-color="#49ffd0" stop-opacity=".22"/><stop offset="1" stop-color="#5fffcf" stop-opacity="0"/></radialGradient>
-  <radialGradient id="blue"><stop stop-color="#8a99ff" stop-opacity=".38"/><stop offset="1" stop-color="#7c89ff" stop-opacity="0"/></radialGradient>
   <pattern id="paper" width="12" height="93" patternUnits="userSpaceOnUse"><path d="M0 0h6v93H0z" fill="#080b22" opacity=".105"/><path d="M6 0h1v93H6z" fill="#bdb7fe" opacity=".024"/></pattern>
   <pattern id="planks" width="68" height="12" patternUnits="userSpaceOnUse">
     <path fill="#5f3a3d" d="M0 0h68v6H0z"/><path fill="#684141" d="M0 6h68v6H0z"/>
@@ -19,56 +45,82 @@ function architecture(weather, daylight, temperature) {
     <path fill="#52323a" d="M3 3h9v1H3zM24 2h16v1H24zM50 8h7v1h-7zM17 9h7v1h-7zM60 2h6v1h-6z"/>
   </pattern>
 </defs>
-<path fill="url(#wall)" d="M0 0h240v97H0z"/><path fill="url(#paper)" d="M0 0h240v94H0z"/>
+<path fill="#292b46" d="M0 0h240v97H0z"/>
+${['#171a32','#1b1e37','#20223d','#242642','#292b48','#2d2f4d','#303251','#2f3150','#2d2f4d','#2b2d49'].map((fill,i) => `<path fill="${fill}" d="M0 ${9*i}h240v9H0z"/>`).join('\n')}
+<path fill="url(#paper)" d="M0 0h240v94H0z"/>
 <path fill="#101428" d="M0 92h240v6H0z"/><path fill="#99594a" d="M0 92h240v1H0z"/><path fill="#533342" d="M0 93h240v3H0z"/>
 <path fill="url(#planks)" d="M0 97h240v19H0z"/>
 <path fill="#19142d" opacity=".51" d="M0 97h240v2H0zM63 99h114v2H63z"/>
-<path fill="#30223c" d="M64 97h110l18 14H47z"/><path fill="#665386" d="M64 97h110l15 12H50z"/>
-<path fill="#372e54" d="M66 98h106l11 10H55z"/><path stroke="#a17078" stroke-dasharray="2 2" d="M56 109.5h129"/>
-<ellipse cx="40" cy="35" rx="57" ry="57" fill="url(#blue)"/>
+<path fill="#30223c" d="M64 97h110${stairs(18,14)}H47${stairs(17,-14)}z"/>
+<path fill="#665386" d="M64 97h110${stairs(15,12)}H50${stairs(14,-12)}z"/>
+<path fill="#372e54" d="M66 98h106${stairs(11,10)}H55${stairs(11,-10)}z"/>
+<path fill="#a17078" d="M56 109${'h2v1h-2z m4 0'.repeat(32)}h2v1h-2z"/>
+${glow(40,35,57,57,'#8a99ff',.07)}
 <path fill="#13152c" d="M6 10h68v53H6z"/><path fill="#4a4874" d="M7 10h66v51H7z"/>
 <path fill="#716491" d="M7 10h66v1H7zM7 11h1v48H7z"/><path fill="#202039" d="M9 12h62v47H9z"/>
 <g clip-path="url(#window)"><g transform="translate(11 14)">${skyline(weather, daylight)}</g></g>
 <path fill="#21213c" d="M39 14h2v43h-2zM11 35h58v2H11z"/>
 <path fill="#7679b4" d="M11 34h28v1H11zM41 34h28v1H41zM38 14h1v20h-1zM38 37h1v20h-1zM10 57h60v1H10z"/>
-<path fill="#a6baff" opacity=".16" d="M12 15h10L12 30zM42 15h7l-7 11zM44 56l14-18h3L47 56zM64 15h4L53 34h-4z"/>
+<path fill="#a6baff" opacity=".16" d="M12 15h10${stairs(-10,15)}zM42 15h7${stairs(-7,11)}zM44 56${stairs(14,-18)}h3${stairs(-14,18)}zM64 15h4${stairs(-15,19)}h-4${stairs(15,-19)}z"/>
 <path fill="#10152c" d="M4 60h72v4H4z"/><path fill="#7e5971" d="M4 59h72v3H4z"/>
-<path fill="#b6a2d8" d="M4 59h72v1H4z"/><path fill="#211831" opacity=".68" d="M8 64h64l-5 3H13z"/>
-<path fill="#47476d" d="M42 50h26v9H42z"/><path fill="#10192b" d="M43 51h24v8H43z"/>
-${pixel(`NYC ${temperature}°F`,55,53,.5,'#97ffd5',true)}
-<path fill="#9299f8" opacity=".075" d="M10 64h52L26 98H0V79zM0 99h26L4 115H0z"/>`;
+<path fill="#b6a2d8" d="M4 59h72v1H4z"/><path fill="#211831" opacity=".68" d="M8 64h64${stairs(-5,3)}H13${stairs(-5,-3)}z"/>
+<path fill="#47476d" d="M29 50h39v9H29z"/><path fill="#10192b" d="M30 51h37v8H30z"/>
+${small(`NYC ${temperature}°F`,48,52,'#97ffd5',true)}
+<path fill="#9299f8" opacity=".075" d="M10 64h52${stairs(-36,34)}H0V79${stairs(10,-15)}zM0 99h26${stairs(-22,16)}H0z"/>`;
 }
 
 function sign() {
-  return `<ellipse cx="120" cy="16" rx="55" ry="25" fill="url(#halo)" opacity=".48"/>
+  return `${glow(120,16,55,25,'#ffbf6a',.026)}
 <path fill="#0f1326" d="M82 8h76v18H82z"/><path fill="#784744" d="M82 7h76v17H82z"/>
 <path fill="#d48a5e" d="M82 7h76v1H82zM82 8h1v15h-1z"/>
 <path fill="#342339" d="M84 9h72v13H84z"/><path fill="#211b30" d="M85 10h70v11H85z"/>
 <path fill="#ffdd87" d="M86 15h1v1h-1zM153 15h1v1h-1z"/>
-${pixel('LUKE XU',120,11.1,1.45,'#b66a46',true)}
-${pixel('LUKE XU',120,10.35,1.45,'#fff0b4',true)}`;
+${heading('LUKE XU',120,12,'#b66a46',true)}
+${heading('LUKE XU',120,11,'#fff0b4',true)}`;
+}
+
+function prefix(text, limit) {
+  let width = -1, end = 0;
+  for (const letter of text) {
+    width += smallWidth(letter) + 1;
+    if (width > limit) break;
+    end += letter.length;
+  }
+  return text.slice(0,end);
+}
+
+// Drop conventional-commit scopes on the monitor, but keep the full log in desc.
+function excerpt(subject) {
+  const message = subject.replace(/^([\w-]+)\([^)]+\)(!?):/, '$1$2:').toUpperCase();
+  let first = prefix(message,46);
+  if (first === message) return [first, ''];
+  const space = message.lastIndexOf(' ',first.length);
+  if (space > 0) first = first.slice(0,space);
+  const rest = message.slice(first.length).trimStart();
+  const second = prefix(rest,64);
+  return [first, second === rest ? second : prefix(second,58).trimEnd() + '…'];
 }
 
 function terminal(commits) {
   const rows = commits.map(({sha, subject}, i) => {
-    const message = [...subject];
-    const excerpt = message.length > 30 ? message.slice(0, 29).join('') + '…' : subject;
-    return `<text x="89" y="${41 + i * 4}"><tspan fill="#ffbe70">${sha}</tspan><tspan x="102">${escapeText(excerpt)}</tspan></text>`;
+    const [first, second] = excerpt(subject);
+    const y = 39 + i * 12;
+    return small(sha.slice(0,4),88,y,'#ffbe70') + small(first,106,y,'#84ebc5') +
+      small(second,88,y+6,'#84ebc5');
   }).join('\n');
-  return `<ellipse cx="120" cy="47" rx="54" ry="38" fill="url(#screen)"/>
+  const pause = commits.map((_, i) => `${100*i/commits.length}%,${100*(i+.75)/commits.length}% {transform:translateY(-${12*i}px)}`).join('\n');
+  return `${glow(120,47,54,38,'#49ffd0',.04)}
 <path fill="#111328" d="M83 29h74v38H83zM116 66h8v5h-8zM110 71h20v1h-20z"/>
 <path fill="#525875" d="M84 28h72v37H84zM116 68h2v3h-2zM111 70h18v1h-18z"/>
 <path fill="#9394ac" d="M84 28h72v1H84zM84 29h1v35h-1z"/>
 <path fill="#242a42" d="M85 29h70v36H85z"/><path fill="#0b172a" d="M87 31h66v31H87z"/>
-<path fill="#1d3547" d="M87 31h66v5H87z"/><path fill="#ff7772" d="M89 33h2v1h-2z"/>
-<path fill="#ffd680" d="M92 33h2v1h-2z"/><path fill="#83efad" d="M95 33h2v1h-2z"/>
-<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="2.65" fill="#84ebc5" shape-rendering="auto">
-  <text x="124" y="34.5" text-anchor="middle" fill="#caf2f1">durque ~ git log --oneline</text>
-  <clipPath id="console"><path d="M87 36h66v26H87z"/></clipPath>
-  <defs><g id="history">${rows}</g></defs>
-  <style>@keyframes log { to { transform: translateY(-${4 * commits.length}px) } }</style>
-  <g clip-path="url(#console)"><g style="animation:log ${2 * commits.length}s linear infinite"><use href="#history"/><use href="#history" y="${4 * commits.length}"/></g></g>
-</g>
+<path fill="#1d3547" d="M87 31h66v7H87z"/><path fill="#ff7772" d="M89 33h2v2h-2z"/>
+<path fill="#ffd680" d="M92 33h2v2h-2z"/><path fill="#83efad" d="M95 33h2v2h-2z"/>
+${small('DURQUE LOG',126,32,'#caf2f1',true)}
+<clipPath id="console"><path d="M87 38h66v24H87z"/></clipPath>
+<defs><g id="history">${rows}</g></defs>
+<style>@keyframes log { ${pause} to {transform:translateY(-${12*commits.length}px)} }</style>
+<g clip-path="url(#console)"><g style="animation:log ${4*commits.length}s steps(12) infinite"><use href="#history"/><use href="#history" y="${12*commits.length}"/></g></g>
 <path class="led" fill="#8affcd" d="M150 63h2v1h-2z"/>`;
 }
 
@@ -83,16 +135,16 @@ function desk() {
 <path fill="#121729" d="M143 83h8v2h-8zM143 87h8v6h-8z"/>
 <path fill="#485372" d="M143 88h8v1h-8zM143 90h8v1h-8zM143 92h8v1h-8z"/>
 <path fill="#65eacc" class="led" d="M149 95h2v1h-2z"/>
-<path stroke="#101325" stroke-width=".9" fill="none" d="M88 78v6q2 13 9 3l6-9m-8 0v7q4 11 11-2l2-5"/>
+<path fill="#101325" d="M88 78h1v7h1v3h1v2h3v-1h1v-2h1v-2h2v-2h1v-2h2v-2h1v-1h1v2h-1v2h-2v2h-1v2h-2v2h-1v2h-1v1h-5v-2h-1v-3h-1zM95 78h1v6h1v3h2v2h4v-1h1v-2h1v-3h1v-3h1v-2h1v3h-1v3h-1v3h-1v2h-1v1h-6v-2h-2v-3h-1z"/>
 <path fill="#10152b" d="M95 70h28v2H95zM132 70h6v2h-6z"/>
 <path fill="#8297b8" d="M96 70h25v1H96zM133 70h4v1h-4z"/>
-<path stroke="#7fffe2" stroke-dasharray="2 1" d="M96 71.5h25"/>
+<path fill="#7fffe2" d="M96 71${'h2v1h-2z m3 0'.repeat(8)}h1v1h-1z"/>
 <path fill="#d3914f" d="M72 70h9v2h-9zM75 46h2v24h-2zM73 41h7v2h-7z"/>
 <path fill="#ffe098" d="M73 43h7v2h1v2h1v2h1v2H70v-2h1v-2h1v-2h1z"/>
 <path fill="#fff8c4" d="M70 50h13v2H70z"/>
 <path fill="#b06c47" d="M70 52h13v1H70zM75 53h2v2h-2z"/>
-<g class="light"><ellipse cx="76" cy="51" rx="24" ry="28" fill="url(#halo)"/>
-<path fill="#ffbc61" opacity=".135" d="M70 53h13l4 19H60z"/></g>
+<g class="light">${glow(76,51,24,28,'#ffbf6a',.058)}
+<path fill="#ffbc61" opacity=".135" d="M70 53h13${stairs(4,19)}H60${stairs(10,-19)}z"/></g>
 <path fill="#a37367" d="M159 64h9v7h-1v1h-7v-1h-1zM168 65h3v1h1v3h-1v1h-3v-1h2v-3h-2z"/>
 <path fill="#fed3a1" d="M159 64h8v6h-7v-1h-1zM168 65h3v1h-3zM171 66h1v2h-1z"/>
 <path fill="#fff7c9" d="M159 64h9v1h-9zM160 65h1v4h-1z"/>
@@ -126,12 +178,12 @@ function shelves(languages) {
 <path fill="#432639" d="M181 47h4v5h-4zM224 47h4v5h-4zM189 68h4v4h-4zM224 68h4v4h-4z"/>
 ${books}
 <path fill="#f5c589" d="M219 38h10v2h-1v4h-8v-4h-1z"/><path fill="#bc7056" d="M220 40h8v1h-8zM226 41h2v3h-2z"/>
-<path fill="#207368" d="M222 39v-6h-5v-3h4v1h2v-4h4v4h-2v6h2v-4h5v4h-2v7h2v5h-2v5h-2v-7h1v-8h-3v2h-2v-3z"/>
+<path fill="#207368" d="M222 39v-6h-5v-3h4v1h2v-4h4v4h-2v6h2v-4h5v4h-2v7h2v5h-2v5h-2v-7h1v-8h-3v2h-2v-3h-2z"/>
 <path fill="#59b87e" d="M218 36h-3v-3h5v2h2v3h-4zM223 33v-4h3v4zM225 36v-3h3v-2h4v3h-3v2zM227 41v-3h5v2h-3v1zM231 42h3v3h-3zM227 46h3v3h-3zM230 51h3v3h-3zM227 55h3v3h-3z"/>
 <path fill="#a3e498" d="M221 35h3v2h-3zM224 29h1v2h-1zM217 33h3v1h-3zM230 31h2v1h-2zM227 46h2v1h-2z"/>
 <path fill="#17172f" d="M188 52h15v13h-15z"/><path fill="#dabd99" d="M189 53h13v11h-13z"/>
 <path fill="#d3899b" d="M190 54h11v9h-11z"/><path fill="#ffde88" d="M197 55h2v2h-2z"/>
-<path fill="#754f87" d="M190 60l4-4 5 6 2-2v3h-11z"/><path fill="#40325d" d="M190 62l2-2 3 2 4-4 2 2v3h-11z"/>
+<path fill="#754f87" d="M190 60${stairs(4,-4)}${stairs(5,6)}${stairs(2,-2)}v3h-11z"/><path fill="#40325d" d="M190 62${stairs(2,-2)}${stairs(3,2)}${stairs(4,-4)}${stairs(2,2)}v3h-11z"/>
 <path fill="#d39956" d="M207 55h4v-1h7v1h4v5h-2v1h-3v1h-2v1h3v2h-8v-2h3v-1h-2v-1h-3v-1h-1z"/>
 <path fill="#ffe486" d="M211 54h6v4h-1v2h-3v-1h-1v-3h-1zM210 63h6v1h-6z"/>
 <path fill="#272943" d="M208 56h3v3h-2v-1h-1zM218 56h3v2h-1v1h-2z"/>
@@ -139,7 +191,7 @@ ${books}
 <path fill="#b77851" d="M213 6h8v2h3v3h2v8h-2v3h-3v2h-8v-2h-3v-3h-2v-8h2V8h3z"/>
 <path fill="#ffe7af" d="M213 8h8v2h2v2h1v6h-1v2h-2v2h-8v-2h-2v-2h-1v-6h1v-2h2z"/>
 <path fill="#915650" d="M217 8h1v2h-1zM217 20h1v2h-1zM210 15h2v1h-2zM222 15h2v1h-2z"/>
-<path fill="none" stroke="#422c42" stroke-width="1.2" d="M213 12l4 3 4-5"/>
+<path fill="#422c42" d="M212 12h2v1h1v1h2v1h1v-2h1v-1h1v-1h1v-1h2v1h-1v1h-1v1h-1v1h-1v2h-3v-1h-2v-1h-1v-1h-1z"/>
 <path fill="#df7f58" d="M216 14h2v2h-2z"/>`;
 }
 
@@ -147,7 +199,7 @@ function greenery() {
   return `<path fill="#161329" opacity=".65" d="M19 98h30v2H19zM24 100h20v1H24z"/>
 <g class="leaves">
   <path fill="#307362" d="M32 85V66h2v9h4v-8h2v9h-4v3h-2v6zM32 79h-5v-8h2v5h3zM28 84h-2v-4h-5v-2h7zM36 85v-5h3v-2h4v2h-2v2h-3v3z"/>
-  <path fill="#329776" d="M31 71h-2v-4h-2v-5h4v1h3v3h2v6h-2v2h-2zM37 71v-4h2v-2h3v-2h6v5h-2v3h-5v2h-4zM27 76h-5v-2h-3v-2h-2v-4h7v1h3v2h2v3h-2zM41 79v-4h3v-2h6v2h2v2h-3v2h-4v2h-5v-2zM28 81h-8v1h-4v-4h3v-2h5v1h3z"/>
+  <path fill="#329776" d="M31 71h-2v-4h-2v-5h4v1h3v3h2v6h-2v2h-2v-2h-1zM37 71v-4h2v-2h3v-2h6v5h-2v3h-5v2h-4zM27 76h-5v-2h-3v-2h-2v-4h7v1h3v2h2v3h-2zM41 79v-4h3v-2h6v2h2v2h-3v2h-4v2h-5v-2zM28 81h-8v1h-4v-4h3v-2h5v1h3v2h1z"/>
   <path fill="#6ed592" d="M27 62h4v2h3v2h-4v-2h-3zM39 67h3v-2h3v-2h3v2h-2v2h-4v2h-3zM17 68h7v1h3v2h-6v-1h-4zM42 75h3v-2h5v2h-3v1h-5zM16 78h3v-2h5v2h-4v1h-4z"/>
   <path fill="#245561" d="M29 70h2v3h-2zM22 71h3v2h2v2h-2v-2h-3zM33 73h1v3h-1zM37 71h3v-2h3v1h-2v2h-4z"/>
 </g>
@@ -160,15 +212,15 @@ function greenery() {
 }
 
 function bowl() {
-  return `<g transform="translate(139 100)">
-<path fill="#21182f" opacity=".7" d="M-1 12h30v2h-4v1H3v-1h-4z"/>
-<path fill="#25182d" d="M5 0h18v1h3v4h-1v2h1v3h1v2h1v2H0v-2h1v-2h1V7h1V5H2V1h3z"/>
-<path fill="#a33343" d="M4 4h20v3h1v3h1v2H2v-2h1V7h1z"/>
-<path fill="#db514a" d="M4 5h1v3H4v3H3V8h1zM1 12h26v1H1z"/>
-<path fill="#ff9a63" d="M3 2h22v2h-2v1H5V4H3zM2 12h5v1H2z"/>
-<path fill="#275472" d="M5 1h18v1h1v1H4V2h1z"/>
-<path fill="#70dbe0" d="M6 2h16v2H6z"/><path fill="#edffea" d="M7 2h6v1H7zM17 3h3v1h-3z"/>
-${pixel('SOUP',14,5.7,.8,'#fff6d6',true)}
+  return `<g transform="translate(137 99)">
+<path fill="#21182f" opacity=".7" d="M-1 13h33v2h-4v1H3v-1h-4z"/>
+<path fill="#25182d" d="M5 0h21v1h3v4h-1v2h1v3h1v3h1v2H0v-2h1v-3h1V7h1V5H2V1h3z"/>
+<path fill="#a33343" d="M4 4h23v3h1v3h1v4H2v-4h1V7h1z"/>
+<path fill="#db514a" d="M3 7h1v3H3v3H2v-3h1zM1 14h29v1H1z"/>
+<path fill="#ff9a63" d="M3 2h25v2h-2v1H5V4H3zM2 14h5v1H2z"/>
+<path fill="#275472" d="M5 1h21v1h1v1H4V2h1z"/>
+<path fill="#70dbe0" d="M6 2h19v2H6z"/><path fill="#edffea" d="M7 2h7v1H7zM19 3h3v1h-3z"/>
+${pixel('SOUP',15,6,'#fff6d6',true)}
 </g>`;
 }
 
@@ -204,7 +256,7 @@ function soup() {
 <path fill="#24606d" d="M5 25h24v1H5zM33 25h9v1h-9zM52 25h7v1h-7z"/>
 <g class="tail">
   <path fill="#0d1225" d="M48 13H54V15H57V14H59V13H61V12H64V11H66V16H65V18H64V20H62V21H60V22H52V21H48Z"/>
-  <path fill="#293149" d="M50 15H54V16H58V15H61V20H59V21H52Z"/>
+  <path fill="#293149" d="M50 15H54V16H58V15H61V20H59V21H52V20H50Z"/>
   <path fill="#52617d" d="M53 15h4v-1h3v2h-3v1h-4z"/>
   <path fill="#b2bed6" d="M59 14h2v-1h3v-1h1v4h-1v2h-1v1h-2v1h-2v-2h1v-2h-1z"/>
   <path fill="#fff2d8" d="M60 14h2v-1h3v2h-1v2h-2v-1h-2z"/>
@@ -215,7 +267,7 @@ function soup() {
   <path fill="#394560" d="M28 8H31V6H34V5H40V6H44V7H48V8H50V10H52V13H50V11H46V10H43V9H39V10H37V9H34V11H32V10H28Z"/>
   <path fill="#647398" d="M30 7h3V5h7v1h4v1h-7V6h-3v2h-4zM46 7h2v1h2v1h-3V8h-1z"/>
   <path fill="#12192c" d="M39 17h2v-2h3v-1h5v1h-4v1h-2v2h-2v2h-2zM50 15h2v3h-2z"/>
-  <path fill="#b0bed9" d="M27 7H32V9H35V11H36V14H38V17H37V19H35V21H32V22H28Z"/>
+  <path fill="#b0bed9" d="M27 7H32V9H35V11H36V14H38V17H37V19H35V21H32V22H27Z"/>
   <path fill="#fff0d5" d="M28 8H32V10H34V12H35V15H36V17H34V19H32V20H28Z"/>
 </g>
 <path fill="#9b482f" d="M25 18h7v2h3v2h-3v1h-7zM40 19h4v-2h6v3h-2v1h-8z"/>
@@ -229,37 +281,38 @@ function soup() {
 </g>
 <use href="#soup-paw" transform="translate(34 0) scale(-1 1)"/>
 ${sleepingHead()}
-<g class="dream">${pixel('Z',10,-5,.6,'#ced6ff')}</g>
-<g class="dream" style="animation-delay:-2.2s">${pixel('Z',6,-11,.8,'#ced6ff')}</g>
+<g class="dream">${small('Z',10,-5,'#ced6ff')}</g>
+<g class="dream" style="animation-delay:-2.2s">${small('Z',6,-11,'#ced6ff')}</g>
 </g>`;
 }
 
 function lights() {
   const bulbs = [[163,6],[170,10],[178,13],[186,14],[194,12],[201,9]];
-  return `<path stroke="#111225" fill="none" d="M154 0q31 27 56 0"/>
+  return `<path fill="#111225" d="M154 0h2v1h2v1h2v1h2v1h2v1h2v1h2v1h3v1h3v1h4v1h8V9h5V8h4V7h3V6h3V5h2V4h2V3h2V2h1V1h1V0h2v1h-1v1h-1v1h-1v1h-2v1h-2v1h-2v1h-3v1h-3v1h-4v1h-5v1h-10v-1h-4V9h-3V8h-3V7h-2V6h-2V5h-2V4h-2V3h-2V2h-2V1h-1z"/>
+<defs><g id="bulb-glow">${glow(0,4,7,7,'#ffbf6a',.06)}</g></defs>
 ${bulbs.map(([x,y], i) => `<g transform="translate(${x} ${y})">
-<path fill="#111225" d="M0 0h1v3H0z"/><g class="light" style="animation-delay:-${i * .4}s">
-<circle cy="4" r="7" fill="url(#halo)"/><path fill="#fbab62" d="M-1 3h3v3h-3z"/><path fill="#fff2a1" d="M-1 3h2v2h-2z"/></g></g>`).join('')}`;
+<path fill="#111225" d="M0 -3h1v6H0z"/><g class="light" style="animation-delay:-${i * .4}s">
+<use href="#bulb-glow"/><path fill="#fbab62" d="M-1 3h3v3h-3z"/><path fill="#fff2a1" d="M-1 3h2v2h-2z"/></g></g>`).join('')}`;
 }
 
 export function room({ weather, temperature, daylight, commits, languages }) {
   return image(`Luke Xu’s studio · NYC ${temperature}°F · durque on the monitor · ${languages.join(', ')} on the shelf · Soup the Bernese mountain dog asleep beside his bowl`, 116,
     `<style>
     @keyframes glimmer { 0%,100% {opacity:1} 40% {opacity:.79} 44% {opacity:.96} 48% {opacity:.82} }
-    @keyframes vapor { 0% {opacity:0} 30% {opacity:.9} 100% {opacity:0;transform:translate(-1px,-6px)} }
-    @keyframes breathe { 45% {transform:scaleY(1.065)} }
-    @keyframes dreamTwitch { 0%,80%,92%,100% {transform:rotate(0)} 85% {transform:rotate(-5deg)} }
-    @keyframes drift { 0% {opacity:0} 28%,65% {opacity:.9} 100% {opacity:0;transform:translate(-2px,-4px)} }
-    @keyframes sway { to {transform:rotate(3deg)} }
-    .light {animation:glimmer 4.8s infinite}
+    @keyframes vapor { 0% {opacity:0} 33% {opacity:.9} 100% {opacity:0;transform:translateY(-6px)} }
+    @keyframes breathe { 40%,78% {transform:translateY(-1px)} }
+    @keyframes dreamTwitch { 83%,88% {transform:translateY(-1px)} 89% {transform:translateY(0)} }
+    @keyframes drift { 0% {opacity:0} 25% {opacity:.9;transform:translateY(-1px)} 50% {opacity:.9;transform:translate(-1px,-2px)} 75% {opacity:.5;transform:translate(-1px,-3px)} 100% {opacity:0;transform:translate(-2px,-4px)} }
+    @keyframes sway { 50% {transform:translateX(1px)} }
+    .light {animation:glimmer 4.8s steps(3) infinite}
     .led {animation:glimmer 1.1s steps(2) infinite}
-    .steam {animation:vapor 2.2s steps(8) infinite}
-    .leaves {transform-origin:33px 84px;animation:sway 4s ease-in-out infinite alternate}
-    .breathing {transform-origin:34px 22px;animation:breathe 4.4s ease-in-out infinite}
-    .tail {transform-origin:49px 18px;animation:dreamTwitch 11s ease-in-out infinite}
-    .dream {animation:drift 4.4s steps(8) infinite}
+    .steam {animation:vapor 2.2s steps(6) infinite}
+    .leaves {animation:sway 8s steps(1) infinite}
+    .breathing {animation:breathe 4.4s steps(1) infinite}
+    .tail {animation:dreamTwitch 11s steps(1) infinite}
+    .dream {animation:drift 4.4s steps(1) infinite}
     </style>
-<g clip-path="url(#room)" shape-rendering="crispEdges">
+<g clip-path="url(#room)">
 ${architecture(weather, daylight, temperature)}
 ${lights()}
 ${sign()}
@@ -269,5 +322,5 @@ ${terminal(commits)}
 ${desk()}
 ${bowl()}
 ${soup()}
-</g>`, 240);
+</g>`, commits.map(({sha, subject}) => `${sha} ${subject}`).join('\n'));
 }

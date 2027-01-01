@@ -32,13 +32,20 @@ function precipitation(weather) {
   const strips = [-1, 0, 1, 2].map(n => points.map(([x, y]) =>
     `M${x + n * dx} ${y + n * 18}${drop}`).join('')).join('');
   return `<style>
-    @keyframes sky-fall { ${rain ? '' : '50%{transform:translate(2px,9px)}'} to{transform:translate(${dx}px,18px)} }
-    .sky-drops { animation:sky-fall ${rain ? '1s' : '5s'} steps(18) infinite }
-  </style><path class="sky-drops" fill="#e1f6ff" opacity="${rain ? '.38' : '.85'}" d="${strips}"/>`;
+    @keyframes sky-fall { to{transform:translate(${dx}px,18px)} }
+    @keyframes snow-sway { to{transform:translateX(2px)} }
+    .sky-drops { animation:sky-fall ${rain ? '1s steps(6)' : '5s steps(18)'} infinite }
+    .snow-sway { animation:snow-sway 2.5s steps(2) infinite alternate }
+  </style><g${rain ? '' : ' class="snow-sway"'}><path class="sky-drops" fill="#e1f6ff" opacity="${rain ? '.38' : '.85'}" d="${strips}"/></g>`;
 }
 
 export function skyline(weather, daylight) {
   const cloudy = weather === 'cloud' || weather === 'rain';
+  const sky = !daylight
+    ? ['#252556','#313169','#3f3c81','#514b97','#6c59a4','#8469b3','#a27abe','#cb89aa','#ff9d93']
+    : cloudy
+      ? ['#596698','#6477a4','#6e83af','#798fb9','#879ec4','#95abcf','#a3bad7','#d8cfc2','#ffe2b0']
+      : ['#4178cb','#4a87d1','#5396d7','#5ca6de','#69b9e4','#77c9e9','#84d9ef','#b6dfd9','#ffe2b0'];
   return `<style>
     @keyframes sky-glint { to{opacity:.3} }
     @keyframes sky-drift { to{transform:translateX(5px)} }
@@ -46,11 +53,8 @@ export function skyline(weather, daylight) {
     .sky-beacon { animation:sky-glint 1s steps(3) infinite alternate }
     .sky-cloud { animation:sky-drift 12s steps(5) infinite alternate }
   </style>
-  <defs><linearGradient id="sky-dusk" x2="0" y2="1">
-    ${daylight ? `<stop stop-color="${cloudy ? '#596698' : '#4178cb'}"/><stop offset=".55" stop-color="${cloudy ? '#a3bad7' : '#84d9ef'}"/><stop offset=".8" stop-color="#ffe2b0"/>`
-      : '<stop stop-color="#252556"/><stop offset=".34" stop-color="#514b97"/><stop offset=".55" stop-color="#a27abe"/><stop offset=".72" stop-color="#ff9d93"/>'}
-  </linearGradient></defs>
-  <rect width="58" height="43" fill="url(#sky-dusk)"/>
+  <path fill="${sky.at(-1)}" d="M0 0h58v43H0z"/>
+  ${sky.slice(0,-1).map((fill,i) => `<path fill="${fill}" d="M0 ${i*4}h58v4H0z"/>`).join('\n')}
   ${daylight
     ? `<path fill="#fff3b0" opacity="${cloudy ? '.4' : '1'}" d="M10 4h5v1h2v2h1v5h-1v2h-2v1h-5v-1H8v-2H7V7h1V5h2z"/>`
     : `<path fill="#fff0bd" d="M11 4h3v1h-2v1h-1v3h1v1h1v1h3v-1h1V9h1v2h-1v1h-1v1h-2v1h-3v-1H9v-1H8v-2H7V7h1V6h1V5h2z"/>
