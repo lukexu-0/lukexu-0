@@ -268,17 +268,15 @@ e5ca83c ci: smoke-test every comparison engine on a three-stage workflow
 <path fill="#b06c47" d="M70 52h13v1H70zM75 53h2v2h-2z"/>
 <g class="light"><g transform="translate(76 51)" fill="#ffbf6a" fill-opacity="0.058"><path d="M-4 0h8V2H-4zM-4 0h8V-2H-4zM-3 2h6V4H-3zM-3 -2h6V-4H-3zM-2 4h4V5H-2zM-2 -4h4V-5H-2z"/><path d="M-8 0h16V3H-8zM-8 0h16V-3H-8zM-7 3h14V5H-7zM-7 -3h14V-5H-7zM-6 5h12V7H-6zM-6 -5h12V-7H-6zM-4 7h8V8H-4zM-4 -7h8V-8H-4zM-3 8h6V9H-3zM-3 -8h6V-9H-3z"/><path d="M-12 0h24V4H-12zM-12 0h24V-4H-12zM-11 4h22V7H-11zM-11 -4h22V-7H-11zM-10 7h20V9H-10zM-10 -7h20V-9H-10zM-9 9h18V10H-9zM-9 -9h18V-10H-9zM-8 10h16V11H-8zM-8 -10h16V-11H-8zM-7 11h14V12H-7zM-7 -11h14V-12H-7zM-5 12h10V13H-5zM-5 -12h10V-13H-5zM-3 13h6V14H-3zM-3 -13h6V-14H-3z"/><path d="M-16 0h32V5H-16zM-16 0h32V-5H-16zM-15 5h30V8H-15zM-15 -5h30V-8H-15zM-14 8h28V10H-14zM-14 -8h28V-10H-14zM-13 10h26V12H-13zM-13 -10h26V-12H-13zM-12 12h24V13H-12zM-12 -12h24V-13H-12zM-11 13h22V14H-11zM-11 -13h22V-14H-11zM-10 14h20V15H-10zM-10 -14h20V-15H-10zM-9 15h18V16H-9zM-9 -15h18V-16H-9zM-8 16h16V17H-8zM-8 -16h16V-17H-8zM-6 17h12V18H-6zM-6 -17h12V-18H-6zM-4 18h8V19H-4zM-4 -18h8V-19H-4z"/><path d="M-20 0h40V5H-20zM-20 0h40V-5H-20zM-19 5h38V9H-19zM-19 -5h38V-9H-19zM-18 9h36V11H-18zM-18 -9h36V-11H-18zM-17 11h34V13H-17zM-17 -11h34V-13H-17zM-16 13h32V15H-16zM-16 -13h32V-15H-16zM-15 15h30V16H-15zM-15 -15h30V-16H-15zM-14 16h28V17H-14zM-14 -16h28V-17H-14zM-13 17h26V18H-13zM-13 -17h26V-18H-13zM-12 18h24V19H-12zM-12 -18h24V-19H-12zM-11 19h22V20H-11zM-11 -19h22V-20H-11zM-9 20h18V21H-9zM-9 -20h18V-21H-9zM-7 21h14V22H-7zM-7 -21h14V-22H-7zM-4 22h8V23H-4zM-4 -22h8V-23H-4z"/><path d="M-24 0h48V6H-24zM-24 0h48V-6H-24zM-23 6h46V10H-23zM-23 -6h46V-10H-23zM-22 10h44V12H-22zM-22 -10h44V-12H-22zM-21 12h42V15H-21zM-21 -12h42V-15H-21zM-20 15h40V16H-20zM-20 -15h40V-16H-20zM-19 16h38V18H-19zM-19 -16h38V-18H-19zM-18 18h36V19H-18zM-18 -18h36V-19H-18zM-17 19h34V20H-17zM-17 -19h34V-20H-17zM-16 20h32V21H-16zM-16 -20h32V-21H-16zM-15 21h30V22H-15zM-15 -21h30V-22H-15zM-14 22h28V23H-14zM-14 -22h28V-23H-14zM-13 23h26V24H-13zM-13 -23h26V-24H-13zM-12 24h24V25H-12zM-12 -24h24V-25H-12zM-10 25h20V26H-10zM-10 -25h20V-26H-10zM-8 26h16V27H-8zM-8 -26h16V-27H-8zM-5 27h10V28H-5zM-5 -27h10V-28H-5z"/></g>
 <path fill="#ffbc61" opacity=".135" d="M70 53h13h1v5h1v5h1v4h1v5H60h1v-2h1v-2h1v-2h1v-2h1v-1h1v-2h1v-2h1v-2h1v-2h1v-2z"/></g>
-<g transform="translate(158 55)">
+<g transform="translate(160 59)">
   <title>Luckin Coffee</title>
-  <path fill="#102988" d="M1 3h13v7h-1v5h-1v2H3v-2H2v-5H1z"/>
-  <path fill="#1145d2" d="M1 3h12v7h-1v5h-1v1H3v-1H2v-5H1z"/>
-  <path fill="#4984ff" d="M1 4h1v6H1zM2 10h1v4H2z"/>
-  <path fill="#adbfe2" d="M0 1h15v2H0z"/>
-  <path fill="#fffaf0" d="M2 0h11v1h1v1H0V1h2z"/>
-  <path fill="#fff" d="M2 4h1v2h1v1h1V4h1v4h1v1H5V8H3V7H2zM12 5h1v2h-1v1h-1v1H9V6h1v1h2z"/>
-  <path fill="#fff" d="M6 9h4v1h1V9h2v1h-1v1h-2v3h1v2H7v-4H6v1H3v-2h2v-1h1z"/>
-  <path fill="#1145d2" d="M6 10h1v1H6z"/>
-  <g fill="#ffe8d2" opacity=".5"><path class="steam" d="M5 -2h1v2H5z"/><path class="steam" style="animation-delay:-1.4s" d="M7 -3h1v2H7z"/><path class="steam" style="animation-delay:-.7s" d="M9 -2h1v2H9z"/></g>
+  <path fill="#102988" d="M1 3h9v5H9v5H2V8H1z"/>
+  <path fill="#1145d2" d="M1 3h8v5H8v4H2V8H1z"/>
+  <path fill="#4984ff" d="M1 4h1v4H1zM2 8h1v3H2z"/>
+  <path fill="#adbfe2" d="M0 1h11v2H0z"/>
+  <path fill="#fffaf0" d="M1 0h9v1h1v1H0V1h1z"/>
+  <path fill="#deebff" d="M3 4h1v1h1v1H3zM7 4h1v2H6V5h1zM5 6h1v1h2v1H7v3H5V9H3V8h1V7h1z"/>
+  <g fill="#ffe8d2" opacity=".5"><path class="steam" d="M3 -2h1v2H3z"/><path class="steam" style="animation-delay:-1.4s" d="M5 -3h1v2H5z"/><path class="steam" style="animation-delay:-.7s" d="M7 -2h1v2H7z"/></g>
 </g>
 <path fill="#18172d" d="M104 101h32v2h-32zM117 89h5v11h-5zM105 99h29v2h-29zM106 101h3v3h-3zM130 101h3v3h-3z"/>
 <path fill="#626589" d="M118 90h2v8h-2zM108 98h24v2h-24z"/>
@@ -287,16 +285,6 @@ e5ca83c ci: smoke-test every comparison engine on a three-stage workflow
 <path fill="#637294" d="M103 85h24V70h2v14h-1v2h-25zM129 69h5v1h-5z"/>
 <path fill="#232c4e" d="M131 71h3v12h-3zM104 88h26v1h-26zM110 81h12v2h-12zM115 83h2v2h-2z"/>
 <path fill="#535b7d" d="M110 80h12v1h-12z"/>
-<g transform="translate(6 101)">
-<path fill="#21182f" opacity=".7" d="M-1 10h26v2h-3v1H2v-1h-3z"/>
-<path fill="#25182d" d="M4 0h16v1h2v3h-1v1h1v3h1v2h1v2H0v-2h1V8h1V5h1V4H2V1h2z"/>
-<path fill="#a33343" d="M4 4h16v1h1v3h1v3H2V8h1V5h1z"/>
-<path fill="#db514a" d="M3 6h1v3H3v2H2V8h1zM1 11h22v1H1z"/>
-<path fill="#ff9a63" d="M3 2h18v2H3zM2 11h4v1H2z"/>
-<path fill="#275472" d="M4 1h16v1h1v1H3V2h1z"/>
-<path fill="#70dbe0" d="M4 2h16v1H4z"/><path fill="#edffea" d="M5 2h5v1H5zM15 2h2v1h-2z"/>
-<path transform="translate(4 5)" fill="#fff6d6" d="M0 1h1v1h-1zM0 4h1v1h-1zM1 0h1v1h-1zM1 2h1v1h-1zM1 4h1v1h-1zM2 0h1v1h-1zM2 3h1v1h-1zM4 1h1v3h-1zM5 0h1v1h-1zM5 4h1v1h-1zM6 0h1v1h-1zM6 4h1v1h-1zM7 1h1v3h-1zM9 0h1v4h-1zM10 4h1v1h-1zM11 0h1v4h-1zM13 0h1v5h-1zM14 0h1v1h-1zM14 2h1v1h-1zM15 1h1v1h-1z"/>
-</g>
 <g transform="translate(170 78)">
 <path fill="#21192f" opacity=".76" d="M0 24h65v3h-4v2H5v-1H0z"/>
 <path fill="#183345" d="M3 19h56v1h3v2h2v3h-2v2h-3v1H5v-1H2v-2H0v-4h3z"/>

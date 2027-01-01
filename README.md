@@ -1,4 +1,4 @@
-![Luke Xu’s pixel studio. Soup, a Bernese mountain dog, sleeps while his bowl rests at the bottom left and my recent commits scroll across the monitor.](./assets/room.svg)
+![Luke Xu’s pixel studio. Soup, a Bernese mountain dog, sleeps while my recent commits scroll across the monitor.](./assets/room.svg)
 
 ![About Luke Xu, @lukexu-0. I build backend systems in Java. Right now I’m working on how to resume a workflow after a crash.](./assets/about.svg)
 

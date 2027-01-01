@@ -124,17 +124,15 @@ function desk() {
 <path fill="#b06c47" d="M70 52h13v1H70zM75 53h2v2h-2z"/>
 <g class="light">${glow(76,51,24,28,'#ffbf6a',.058)}
 <path fill="#ffbc61" opacity=".135" d="M70 53h13${stairs(4,19)}H60${stairs(10,-19)}z"/></g>
-<g transform="translate(158 55)">
+<g transform="translate(160 59)">
   <title>Luckin Coffee</title>
-  <path fill="#102988" d="M1 3h13v7h-1v5h-1v2H3v-2H2v-5H1z"/>
-  <path fill="#1145d2" d="M1 3h12v7h-1v5h-1v1H3v-1H2v-5H1z"/>
-  <path fill="#4984ff" d="M1 4h1v6H1zM2 10h1v4H2z"/>
-  <path fill="#adbfe2" d="M0 1h15v2H0z"/>
-  <path fill="#fffaf0" d="M2 0h11v1h1v1H0V1h2z"/>
-  <path fill="#fff" d="M2 4h1v2h1v1h1V4h1v4h1v1H5V8H3V7H2zM12 5h1v2h-1v1h-1v1H9V6h1v1h2z"/>
-  <path fill="#fff" d="M6 9h4v1h1V9h2v1h-1v1h-2v3h1v2H7v-4H6v1H3v-2h2v-1h1z"/>
-  <path fill="#1145d2" d="M6 10h1v1H6z"/>
-  <g fill="#ffe8d2" opacity=".5"><path class="steam" d="M5 -2h1v2H5z"/><path class="steam" style="animation-delay:-1.4s" d="M7 -3h1v2H7z"/><path class="steam" style="animation-delay:-.7s" d="M9 -2h1v2H9z"/></g>
+  <path fill="#102988" d="M1 3h9v5H9v5H2V8H1z"/>
+  <path fill="#1145d2" d="M1 3h8v5H8v4H2V8H1z"/>
+  <path fill="#4984ff" d="M1 4h1v4H1zM2 8h1v3H2z"/>
+  <path fill="#adbfe2" d="M0 1h11v2H0z"/>
+  <path fill="#fffaf0" d="M1 0h9v1h1v1H0V1h1z"/>
+  <path fill="#deebff" d="M3 4h1v1h1v1H3zM7 4h1v2H6V5h1zM5 6h1v1h2v1H7v3H5V9H3V8h1V7h1z"/>
+  <g fill="#ffe8d2" opacity=".5"><path class="steam" d="M3 -2h1v2H3z"/><path class="steam" style="animation-delay:-1.4s" d="M5 -3h1v2H5z"/><path class="steam" style="animation-delay:-.7s" d="M7 -2h1v2H7z"/></g>
 </g>
 <path fill="#18172d" d="M104 101h32v2h-32zM117 89h5v11h-5zM105 99h29v2h-29zM106 101h3v3h-3zM130 101h3v3h-3z"/>
 <path fill="#626589" d="M118 90h2v8h-2zM108 98h24v2h-24z"/>
@@ -195,19 +193,6 @@ function greenery() {
 <path fill="#ffaf67" d="M23 83h17v1H23zM27 89h2v6h-2z"/>
 <path fill="#8e4141" d="M26 87h14v1H26z"/>
 <path fill="#ffc087" d="M4 55h14v4H4zM7 51h13v4H7z"/><path fill="#ce7055" d="M4 55h14v1H5v2h13v1H4z"/><path fill="#4b678e" d="M6 51h14v1H8v2h12v1H6z"/>`;
-}
-
-function bowl() {
-  return `<g transform="translate(6 101)">
-<path fill="#21182f" opacity=".7" d="M-1 10h26v2h-3v1H2v-1h-3z"/>
-<path fill="#25182d" d="M4 0h16v1h2v3h-1v1h1v3h1v2h1v2H0v-2h1V8h1V5h1V4H2V1h2z"/>
-<path fill="#a33343" d="M4 4h16v1h1v3h1v3H2V8h1V5h1z"/>
-<path fill="#db514a" d="M3 6h1v3H3v2H2V8h1zM1 11h22v1H1z"/>
-<path fill="#ff9a63" d="M3 2h18v2H3zM2 11h4v1H2z"/>
-<path fill="#275472" d="M4 1h16v1h1v1H3V2h1z"/>
-<path fill="#70dbe0" d="M4 2h16v1H4z"/><path fill="#edffea" d="M5 2h5v1H5zM15 2h2v1h-2z"/>
-${small('SOUP',12,5,'#fff6d6',true)}
-</g>`;
 }
 
 function sleepingHead() {
@@ -308,7 +293,6 @@ ${shelves(languages)}
 ${greenery()}
 ${terminal(commits)}
 ${desk()}
-${bowl()}
 ${soup()}
 </g>`, { grid: 240, description: commits.map(({sha, subject}) => `${sha} ${subject}`).join('\n') });
 }
