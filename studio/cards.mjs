@@ -19,6 +19,16 @@ function panel(title, height, body, { description, joinTop, joinBottom } = {}) {
 ${body}`, { description });
 }
 
+export function about() {
+  return panel('About Luke', 312, `<text x="38" y="56" style="font-size:30px;font-weight:600;font-size-adjust:.52;letter-spacing:-.5px;fill:${white}">Hi! I'm Luke, a junior at NYU studying computer science.</text>
+<text x="38" y="112" style="font-size:30px">I'm interested in backend engineering and applied AI.
+  <tspan x="38" dy="40">I enjoy building APIs, designing and implementing</tspan>
+  <tspan x="38" dy="40">business logic, and working on distributed systems.</tspan>
+  <tspan x="38" dy="40">I'm also passionate about building AI agents</tspan>
+  <tspan x="38" dy="40">to reduce human workloads and improve productivity.</tspan>
+</text>`);
+}
+
 function streaks(days) {
   let active = 0, current = 0, best = 0;
   for (const {level} of days) {

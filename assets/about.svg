@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="312" viewBox="0 0 960 312" role="img">
+<title>About Luke</title>
+<rect x="1" y="1" width="958" height="310" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
+<style>
+  text {font: 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #d4ddeb}
+  .title {font-size: 36px; font-weight: 750; fill: #edf4ff}
+  .mono {font: 18px ui-monospace, Menlo, Consolas, monospace; fill: #abbaD0}
+</style>
+<text x="38" y="56" style="font-size:30px;font-weight:600;font-size-adjust:.52;letter-spacing:-.5px;fill:#edf4ff">Hi! I'm Luke, a junior at NYU studying computer science.</text>
+<text x="38" y="112" style="font-size:30px">I'm interested in backend engineering and applied AI.
+  <tspan x="38" dy="40">I enjoy building APIs, designing and implementing</tspan>
+  <tspan x="38" dy="40">business logic, and working on distributed systems.</tspan>
+  <tspan x="38" dy="40">I'm also passionate about building AI agents</tspan>
+  <tspan x="38" dy="40">to reduce human workloads and improve productivity.</tspan>
+</text>
+<style>@media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+</svg>
