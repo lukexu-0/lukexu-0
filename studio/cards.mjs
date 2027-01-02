@@ -134,10 +134,8 @@ export function shipment() {
     name: 'Shipment Verification App', icon: parcel(),
     tech: 'Python · FastAPI · PostgreSQL · React', color: '#ffcf65',
     lines: [
-      'Recovered $10,000 in unreported losses across',
-      '$600,000+ in orders. The app matches tracking numbers',
-      'and item counts from Gmail to warehouse records,',
-      'cutting the time to detect losses by 99%.',
+      'Recovered $10,000 in losses by organizing and',
+      'reconciling messy shipment data from two sources of truth',
     ],
   });
 }
