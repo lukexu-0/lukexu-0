@@ -167,14 +167,6 @@ function shelves(languages) {
 <path fill="#8f4d43" d="M177 44h56v3h-56zM185 65h48v3h-48z"/>
 <path fill="#e7965d" d="M177 44h56v1h-56zM185 65h48v1h-48z"/>
 <path fill="#432639" d="M181 47h4v5h-4zM224 47h4v5h-4zM189 68h4v4h-4zM224 68h4v4h-4z"/>
-<g transform="translate(203 67)">
-  <title>Violet and white pennant</title>
-  <path fill="#17172f" d="M1 3h11v2h-1v2h-1v2H9v2H8v2H7v1H6v-1H5v-2H4V9H3V7H2V5H1z"/>
-  <path fill="#dabd99" d="M1 0h1v2H1zM9 0h1v2H9z"/>
-  <path fill="#7138ac" d="M0 2h11v2h-1v2H9v2H8v2H7v2H6v1H5v-1H4v-2H3V8H2V6H1V4H0z"/>
-  <path fill="#945ace" d="M0 2h6v11H5v-1H4v-2H3V8H2V6H1V4H0z"/>
-  <path fill="#fff0e5" d="M0 2h11v1H0zM1 5h9v1H1z"/>
-</g>
 ${books}
 <path fill="#f5c589" d="M219 38h10v2h-1v4h-8v-4h-1z"/><path fill="#bc7056" d="M220 40h8v1h-8zM226 41h2v3h-2z"/>
 <path fill="#207368" d="M222 39v-6h-5v-3h4v1h2v-4h4v4h-2v6h2v-4h5v4h-2v7h2v5h-2v5h-2v-7h1v-8h-3v2h-2v-3h-2z"/>
