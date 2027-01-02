@@ -19,18 +19,6 @@ function panel(title, height, body, { description, joinTop, joinBottom } = {}) {
 ${body}`, { description });
 }
 
-export function about({followers, repos}) {
-  return panel('About Luke Xu · @lukexu-0', 168, `${caption('ABOUT')}
-<text class="title" x="37" y="100">Luke Xu</text>
-<text class="mono" x="205" y="98">@lukexu-0</text>
-<text class="mono" x="38" y="134">Since 2024 · ${format(followers)} follower${followers === 1 ? '' : 's'} · ${format(repos)} public repo${repos === 1 ? '' : 's'}</text>
-<g transform="translate(810 30) scale(.75)" shape-rendering="crispEdges">
-  <path fill="#0a101c" d="M6 6h144v144H6z"/><path fill="#c5d3e9" d="M0 0h144v144H0z"/>
-  <path fill="#1b2537" d="M4 4h136v136H4z"/><path fill="#efefef" d="M10 10h124v124H10z"/>
-  <path fill="#70d481" d="M42 22h20v40H22V42h20zM82 22h20v20h20v20H82zM62 62h20v20H62zM22 82h100v40H82v-20H62v20H22z"/>
-</g>`);
-}
-
 function streaks(days) {
   let active = 0, current = 0, best = 0;
   for (const {level} of days) {
@@ -55,8 +43,7 @@ ${pixel(value, x, 24, 4.65, white, true)}
 
 // A small three-level stack of checkpoints, built on an isometric pixel grid.
 function checkpoints() {
-  return `<g transform="translate(38)">
-  <rect width="144" height="144" fill="#1a3052" rx="10"/>
+  return `<rect width="144" height="144" fill="#1a3052" rx="10"/>
   <defs><g id="slab" transform="scale(3)" shape-rendering="crispEdges">
     <path fill="#2465ad" d="M8 8h32v5h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-4v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H8z"/>
     <path fill="#418edb" d="M8 8h16v12h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H8z"/>
@@ -67,13 +54,11 @@ function checkpoints() {
   <style>@keyframes lift { 50% {transform: translateY(-6px)} }</style>
   <g style="animation:lift 4.5s steps(4) infinite"><use href="#slab" y="16" color="#86eff2"/>
     <path fill="#156787" d="M51 40h9v6h6v6h9v-6h6v-6h6v-6h-9v6h-6v6h-6v-6h-6v-6h-9z"/>
-  </g>
-</g>`;
+  </g>`;
 }
 
 function parcel() {
-  return `<g transform="translate(38)">
-  <rect width="144" height="144" rx="10" fill="#3c2b31"/>
+  return `<rect width="144" height="144" rx="10" fill="#3c2b31"/>
   <g transform="scale(3)" shape-rendering="crispEdges">
     <path fill="#c06a3e" d="M7 12h32v19h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-4v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H9v-1H7z"/>
     <path fill="#ef984d" d="M7 12h16v26h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H9v-1H7z"/>
@@ -85,13 +70,11 @@ function parcel() {
     <path fill="#154543" d="M30 24h8v1h2v2h2v2h1v8h-1v2h-2v2h-2v1h-8v-1h-2v-2h-2v-2h-1v-8h1v-2h2v-2h2z"/>
     <path fill="${mint}" d="M31 25h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1h-6v-1h-2v-2h-2v-2h-1v-6h1v-2h2v-2h2z"/>
     <path fill="#154543" d="M29 32h2v2h2v-2h2v-2h2v-1h2v3h-2v2h-2v2h-2v1h-2v-2h-2z"/>
-  </g>
-</g>`;
+  </g>`;
 }
 
 function resume() {
-  return `<g transform="translate(38)">
-  <rect width="144" height="144" rx="10" fill="#30294d"/>
+  return `<rect width="144" height="144" rx="10" fill="#30294d"/>
   <g transform="scale(3)" shape-rendering="crispEdges">
     <path fill="#8b80c6" d="M11 7h18v2h2v2h2v2h2v2h2v27H11z"/>
     <path fill="#ede8ff" d="M9 5h18v8h8v27H9z"/>
@@ -109,48 +92,62 @@ function resume() {
       <path fill="#527fc0" d="M24 25h8v2h-8zM25 29h5v2h-5z"/>
       <path fill="#fff" d="M26 21h4v1h-4zM24 22h2v2h-2z"/>
     </g>
-  </g>
-</g>`;
+  </g>`;
 }
 
 function projectRow({position, name, icon, lines, tech, color, arrow = '', stars = ''}) {
   const first = position === 'first';
   const top = first ? 76 : 30;
   const header = first ? caption('PROJECTS') : '<path stroke="#2b374c" stroke-width="2" d="M38 1H922"/>';
-  return panel(`Featured project: ${name}`, top + 144 + 28, `${header}
+  const firstLine = 65;
+  const lineHeight = 30;
+  const techY = firstLine + lines.length * lineHeight + 10;
+  const contentHeight = techY + 5;
+  const description = lines.map((line, i) =>
+    `<text x="213" y="${firstLine + i * lineHeight}">${escapeText(line)}</text>`).join('\n');
+  return panel(`Featured project: ${name}`, top + contentHeight + 28, `${header}
 <g transform="translate(0 ${top})">
-${icon}
+<g transform="translate(38 ${(contentHeight - 144) / 2})">
+  ${icon}
+</g>
 <text class="title" x="212" y="26">${escapeText(name)}</text>${arrow}
-<text x="213" y="65">${escapeText(lines[0])}</text>
-<text x="213" y="95">${escapeText(lines[1])}</text>
-<circle cx="221" cy="134" r="8" fill="${color}"/><text class="mono" x="239" y="140">${escapeText(tech)}</text>${stars}
+${description}
+<g transform="translate(0 ${techY})">
+<circle cx="221" cy="-6" r="8" fill="${color}"/><text class="mono" x="239">${escapeText(tech)}</text>${stars}
+</g>
 </g>`, { joinTop: !first, joinBottom: position !== 'last' });
-}
-
-export function project({stars, languages}) {
-  return projectRow({
-    position: 'first',
-    name: 'durque', icon: checkpoints(), tech: languages[0], color: '#ef995e',
-    arrow: `
-<path fill="none" stroke="${mint}" stroke-width="4" d="M890 27l24-24m-22 0h22v22"/>`,
-    stars: `
-<path fill="#ffd278" d="M345 123l3 7h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z"/>
-<text class="mono" x="366" y="140">${format(stars)}</text>`,
-    lines: [
-      'Durable workflows for Spring Boot, backed by PostgreSQL.',
-      'Run jobs in your app without a separate coordinator.',
-    ],
-  });
 }
 
 export function shipment() {
   return projectRow({
-    position: 'middle',
+    position: 'first',
     name: 'Shipment Verification App', icon: parcel(),
     tech: 'Python · FastAPI · PostgreSQL · React', color: '#ffcf65',
     lines: [
-      'Matched Gmail shipment data to warehouse records for',
-      '$600,000+ in orders, recovering $10,000 in unreported losses.',
+      'Recovered $10,000 in unreported losses across',
+      '$600,000+ in orders. The app matches tracking numbers',
+      'and item counts from Gmail to warehouse records,',
+      'cutting the time to detect losses by 99%.',
+    ],
+  });
+}
+
+export function project({stars, languages}) {
+  return projectRow({
+    position: 'middle',
+    name: 'durque', icon: checkpoints(),
+    tech: `${languages[0]} · Spring Boot · PostgreSQL`, color: '#ef995e',
+    arrow: `
+<path fill="none" stroke="${mint}" stroke-width="4" d="M890 27l24-24m-22 0h22v22"/>`,
+    stars: stars > 0 ? `
+<text class="mono" x="883" text-anchor="end">${format(stars)}</text>
+<path fill="#ffd278" d="M904 -17l3 7h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z"/>` : '',
+    lines: [
+      'Built a workflow engine for Spring Boot. After a crash,',
+      'workers resume from checkpoints saved in PostgreSQL.',
+      'In a sequential workflow benchmark, durque',
+      'delivered 88% higher throughput and',
+      '22% lower p99 latency than DBOS Direct.',
     ],
   });
 }
@@ -159,10 +156,12 @@ export function tailoring() {
   return projectRow({
     position: 'last',
     name: 'Resume Tailoring System', icon: resume(),
-    tech: 'TypeScript · React · SQLite · RAG', color: '#5099e1',
+    tech: 'TypeScript · React · SQLite · RAG · Playwright', color: '#5099e1',
     lines: [
-      'Matched saved experience to job descriptions and',
-      'tailored résumés, saving 200+ hours on applications.',
+      'Built an AI assistant that matches job requirements',
+      'to my past work. It retrieves relevant projects and',
+      'achievements, drafts tailored résumé bullets and',
+      'uses Playwright to fill in application forms.',
     ],
   });
 }

@@ -101,12 +101,10 @@ async function newYork() {
 }
 
 export async function loadProfile() {
-  const [account, durque, activity, city] = await Promise.all([
-    github(`/users/${user}`), project(), calendar(), newYork(),
+  const [durque, activity, city] = await Promise.all([
+    project(), calendar(), newYork(),
   ]);
   return {
-    followers: count(account?.followers, 'follower'),
-    repos: count(account?.public_repos, 'public repository'),
     ...durque,
     ...activity,
     ...city,
