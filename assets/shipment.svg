@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="244" viewBox="0 0 960 244" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="274" viewBox="0 0 960 274" role="img">
 <title>Featured project: Shipment Verification App</title>
-<rect x="1" y="1" width="958" height="259" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
+<rect x="1" y="1" width="958" height="289" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
 <style>
   text {font: 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #d4ddeb}
   .title {font-size: 36px; font-weight: 750; fill: #edf4ff}
@@ -8,7 +8,7 @@
 </style>
 <path transform="translate(38 32) scale(2.55)" fill="#76e6aa" d="M0 0h1v1h-1zM0 6h1v1h-1zM1 1h1v1h-1zM1 5h1v1h-1zM2 2h1v1h-1zM2 4h1v1h-1zM3 3h1v1h-1zM9 0h1v7h-1zM10 0h1v1h-1zM10 3h1v1h-1zM11 0h1v1h-1zM11 3h1v1h-1zM12 0h1v1h-1zM12 3h1v1h-1zM13 1h1v2h-1zM15 0h1v7h-1zM16 0h1v1h-1zM16 3h1v1h-1zM17 0h1v1h-1zM17 3h1v2h-1zM18 0h1v1h-1zM18 3h1v1h-1zM18 5h1v1h-1zM19 1h1v2h-1zM19 6h1v1h-1zM21 1h1v5h-1zM22 0h1v1h-1zM22 6h1v1h-1zM23 0h1v1h-1zM23 6h1v1h-1zM24 0h1v1h-1zM24 6h1v1h-1zM25 1h1v5h-1zM27 5h1v1h-1zM28 6h1v1h-1zM29 0h1v1h-1zM29 6h1v1h-1zM30 0h1v6h-1zM31 0h1v1h-1zM33 0h1v7h-1zM34 0h1v1h-1zM34 3h1v1h-1zM34 6h1v1h-1zM35 0h1v1h-1zM35 3h1v1h-1zM35 6h1v1h-1zM36 0h1v1h-1zM36 3h1v1h-1zM36 6h1v1h-1zM37 0h1v1h-1zM37 6h1v1h-1zM39 1h1v5h-1zM40 0h1v1h-1zM40 6h1v1h-1zM41 0h1v1h-1zM41 6h1v1h-1zM42 0h1v1h-1zM42 6h1v1h-1zM43 1h1v1h-1zM43 5h1v1h-1zM45 0h1v1h-1zM46 0h1v1h-1zM47 0h1v7h-1zM48 0h1v1h-1zM49 0h1v1h-1zM51 1h1v2h-1zM51 5h1v1h-1zM52 0h1v1h-1zM52 3h1v1h-1zM52 6h1v1h-1zM53 0h1v1h-1zM53 3h1v1h-1zM53 6h1v1h-1zM54 0h1v1h-1zM54 3h1v1h-1zM54 6h1v1h-1zM55 1h1v1h-1zM55 4h1v2h-1z"/>
 <g transform="translate(0 76)">
-<g transform="translate(38 -2)">
+<g transform="translate(38 13)">
   <rect width="144" height="144" rx="10" fill="#3c2b31"/>
   <g transform="scale(3)" shape-rendering="crispEdges">
     <path fill="#c06a3e" d="M7 12h32v19h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-4v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H9v-1H7z"/>
@@ -24,9 +24,10 @@
   </g>
 </g>
 <text class="title" x="212" y="26">Shipment Verification App</text>
-<text x="213" y="65">Recovered $10,000 in losses by organizing and</text>
-<text x="213" y="95">reconciling messy shipment data from two sources of truth</text>
-<g transform="translate(0 135)">
+<text x="213" y="65">A web platform that recovered $10,000</text>
+<text x="213" y="95">in losses by organizing and reconciling</text>
+<text x="213" y="125">messy shipment data from two sources of truth.</text>
+<g transform="translate(0 165)">
 <circle cx="221" cy="-6" r="8" fill="#ffcf65"/><text class="mono" x="239">Python · FastAPI · PostgreSQL · React</text>
 </g>
 </g>

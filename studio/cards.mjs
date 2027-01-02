@@ -134,8 +134,9 @@ export function shipment() {
     name: 'Shipment Verification App', icon: parcel(),
     tech: 'Python · FastAPI · PostgreSQL · React', color: '#ffcf65',
     lines: [
-      'Recovered $10,000 in losses by organizing and',
-      'reconciling messy shipment data from two sources of truth',
+      'A web platform that recovered $10,000',
+      'in losses by organizing and reconciling',
+      'messy shipment data from two sources of truth.',
     ],
   });
 }
@@ -166,10 +167,11 @@ export function tailoring() {
     name: 'Resume Tailoring System', icon: resume(),
     tech: 'TypeScript · React · SQLite · RAG · Playwright', color: '#5099e1',
     lines: [
-      'Built an AI assistant that matches job requirements',
-      'to my past work. It retrieves relevant projects and',
-      'achievements, drafts tailored résumé bullets and',
-      'uses Playwright to fill in application forms.',
+      'A web platform with an embedded AI agent',
+      'that automates repetitive aspects of the job',
+      'application process, tailors résumés by matching',
+      'relevant experience to job descriptions, and',
+      'fills out application forms using browser automation.',
     ],
   });
 }

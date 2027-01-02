@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="258" viewBox="0 0 960 258" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="288" viewBox="0 0 960 288" role="img">
 <title>Featured project: Resume Tailoring System</title>
-<rect x="1" y="-16" width="958" height="273" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
+<rect x="1" y="-16" width="958" height="303" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
 <style>
   text {font: 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #d4ddeb}
   .title {font-size: 36px; font-weight: 750; fill: #edf4ff}
@@ -8,7 +8,7 @@
 </style>
 <path stroke="#2b374c" stroke-width="2" d="M38 1H922"/>
 <g transform="translate(0 30)">
-<g transform="translate(38 28)">
+<g transform="translate(38 43)">
   <rect width="144" height="144" rx="10" fill="#30294d"/>
   <g transform="scale(3)" shape-rendering="crispEdges">
     <path fill="#8b80c6" d="M11 7h18v2h2v2h2v2h2v2h2v27H11z"/>
@@ -30,11 +30,12 @@
   </g>
 </g>
 <text class="title" x="212" y="26">Resume Tailoring System</text>
-<text x="213" y="65">Built an AI assistant that matches job requirements</text>
-<text x="213" y="95">to my past work. It retrieves relevant projects and</text>
-<text x="213" y="125">achievements, drafts tailored résumé bullets and</text>
-<text x="213" y="155">uses Playwright to fill in application forms.</text>
-<g transform="translate(0 195)">
+<text x="213" y="65">A web platform with an embedded AI agent</text>
+<text x="213" y="95">that automates repetitive aspects of the job</text>
+<text x="213" y="125">application process, tailors résumés by matching</text>
+<text x="213" y="155">relevant experience to job descriptions, and</text>
+<text x="213" y="185">fills out application forms using browser automation.</text>
+<g transform="translate(0 225)">
 <circle cx="221" cy="-6" r="8" fill="#5099e1"/><text class="mono" x="239">TypeScript · React · SQLite · RAG · Playwright</text>
 </g>
 </g>
