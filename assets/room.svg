@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="464" viewBox="0 0 240 116" role="img" shape-rendering="crispEdges">
-<title>Luke Xu’s studio · NYC 39°F · durque on the monitor · Java, Lean, Python, TLA, Shell, PLpgSQL, Dockerfile on the shelf · Soup the Bernese mountain dog asleep on his bed</title><desc>0efd304 bench: compare local checkpoints and individually scheduled stages with DBOS
+<title>Luke Xu’s studio · NYC 41°F · durque on the monitor · Java, Lean, Python, TLA, Shell, PLpgSQL, Dockerfile on the shelf · Soup the Bernese mountain dog asleep on his bed</title><desc>0efd304 bench: compare local checkpoints and individually scheduled stages with DBOS
 3b30857 feat(core): resume sequential local stages from committed outputs
 b1cd6bd perf(postgres): collapse uncontested admission and fenced checkpoints into single statements
 e5ca83c ci: smoke-test every comparison engine on a three-stage workflow
@@ -63,41 +63,48 @@ e5ca83c ci: smoke-test every comparison engine on a three-stage workflow
     .sky-star { animation:sky-glint 2.4s steps(5) infinite alternate }
     .sky-beacon { animation:sky-glint 1s steps(3) infinite alternate }
   </style>
-  <path fill="#ffe2b0" d="M0 0h58v43H0z"/>
-  <path fill="#4178cb" d="M0 0h58v4H0z"/>
-<path fill="#4a87d1" d="M0 4h58v4H0z"/>
-<path fill="#5396d7" d="M0 8h58v4H0z"/>
-<path fill="#5ca6de" d="M0 12h58v4H0z"/>
-<path fill="#69b9e4" d="M0 16h58v4H0z"/>
-<path fill="#77c9e9" d="M0 20h58v4H0z"/>
-<path fill="#84d9ef" d="M0 24h58v4H0z"/>
-<path fill="#b6dfd9" d="M0 28h58v4H0z"/>
+  <path fill="#b992a1" d="M0 0h58v43H0z"/>
+  <path fill="#232743" d="M0 0h58v4H0z"/>
+<path fill="#2c3050" d="M0 4h58v4H0z"/>
+<path fill="#363a60" d="M0 8h58v4H0z"/>
+<path fill="#434669" d="M0 12h58v4H0z"/>
+<path fill="#55527b" d="M0 16h58v4H0z"/>
+<path fill="#655d89" d="M0 20h58v4H0z"/>
+<path fill="#776c97" d="M0 24h58v4H0z"/>
+<path fill="#9881a4" d="M0 28h58v4H0z"/>
   <style>
     @keyframes sky-drift { to{transform:translateX(72px)} }
     .sky-far { animation:sky-drift 36s steps(72) infinite }
     .sky-near { animation:sky-drift 24s steps(72) infinite }
   </style>
-  <g fill="#dce1f0">
-    <g class="sky-far" opacity=".28">
-      <g id="wisps"><g transform="translate(1 15)">
+  <g fill="#9892c7">
+    <g class="sky-far" opacity=".52">
+      <g id="wisps"><g transform="translate(1 13)">
         <path d="M0 3h3V2h2V1h3V0h4v1h2v1h3v1h3v1H0z"/>
-        <path fill="#fff1d9" d="M5 1h3V0h4v1H9v1H5z"/>
-      </g><g transform="translate(44 7)">
+        <path fill="#f3c5d6" d="M5 1h3V0h4v1H9v1H5z"/>
+      </g><g transform="translate(22 2)">
         <path d="M0 3h3V2h2V1h3V0h4v1h2v1h3v1h3v1H0z"/>
-        <path fill="#fff1d9" d="M5 1h3V0h4v1H9v1H5z"/>
+        <path fill="#f3c5d6" d="M5 1h3V0h4v1H9v1H5z"/>
+      </g><g transform="translate(50 8)">
+        <path d="M0 3h3V2h2V1h3V0h4v1h2v1h3v1h3v1H0z"/>
+        <path fill="#f3c5d6" d="M5 1h3V0h4v1H9v1H5z"/>
       </g></g>
       <use href="#wisps" x="-72"/>
     </g>
-    <g class="sky-near" opacity=".38">
-      <g id="banks"><g transform="translate(23 12)">
+    <g class="sky-near" opacity=".78">
+      <g id="banks"><g transform="translate(2 4)">
         <path d="M0 5h2V4h3V2h2V1h2V0h5v1h2v2h2V2h4v1h2v1h2v1h3v1H0z"/>
-        <path fill="#fff1d9" d="M5 2h2V1h2V0h5v1h-4v1H8v1H5zM18 2h4v1h-4z"/>
-        <path fill="#a1b3d3" d="M4 5h5V4h5v1h7V4h3v1h3v1H4z"/>
+        <path fill="#f3c5d6" d="M5 2h2V1h2V0h5v1h-4v1H8v1H5zM18 2h4v1h-4z"/>
+        <path fill="#555683" d="M4 5h5V4h5v1h7V4h3v1h3v1H4z"/>
+      </g><g transform="translate(36 12)">
+        <path d="M0 5h2V4h3V2h2V1h2V0h5v1h2v2h2V2h4v1h2v1h2v1h3v1H0z"/>
+        <path fill="#f3c5d6" d="M5 2h2V1h2V0h5v1h-4v1H8v1H5zM18 2h4v1h-4z"/>
+        <path fill="#555683" d="M4 5h5V4h5v1h7V4h3v1h3v1H4z"/>
       </g></g>
       <use href="#banks" x="-72"/>
     </g>
   </g>
-  <path fill="#fff3b0" d="M10 4h5v1h2v2h1v5h-1v2h-2v1h-5v-1H8v-2H7V7h1V5h2z"/>
+  
   <path fill="#6a599a" d="M0 26h13v-2h4v4h3v-2h3v3h4v2h4v-4h3v-2h3v4h4v-3h10v-2h4v-4h3v23H0z"/>
   <path fill="#ffbd9c" d="M14 26h2v1h-2zM21 28h1v1h-1zM32 29h1v1h-1zM35 27h1v1h-1zM52 26h1v1h-1z"/>
   <path fill="#383869" d="M5 24v-4h2v-4h1v4h2v4zM40 20v-4h1v-3h1v-2h1V6h1v5h1v2h1v3h1v4z"/>
@@ -153,7 +160,7 @@ e5ca83c ci: smoke-test every comparison engine on a three-stage workflow
 <path fill="#10152c" d="M4 60h72v4H4z"/><path fill="#7e5971" d="M4 59h72v3H4z"/>
 <path fill="#b6a2d8" d="M4 59h72v1H4z"/><path fill="#211831" opacity=".68" d="M8 64h64h-2v1h-1v1h-2v1H13h-2v-1h-1v-1h-2v-1z"/>
 <path fill="#47476d" d="M29 50h39v9H29z"/><path fill="#10192b" d="M30 51h37v8H30z"/>
-<path transform="translate(33 52)" fill="#97ffd5" d="M0 0h1v5h-1zM1 1h1v1h-1zM2 2h1v1h-1zM3 0h1v5h-1zM5 0h1v2h-1zM6 2h1v3h-1zM7 0h1v2h-1zM9 1h1v3h-1zM10 0h1v1h-1zM10 4h1v1h-1zM11 0h1v1h-1zM11 4h1v1h-1zM16 0h1v1h-1zM16 4h1v1h-1zM17 0h1v1h-1zM17 2h1v1h-1zM17 4h1v1h-1zM18 0h1v5h-1zM20 0h1v3h-1zM20 4h1v1h-1zM21 0h1v1h-1zM21 2h1v1h-1zM21 4h1v1h-1zM22 0h1v5h-1zM24 0h1v3h-1zM25 0h1v1h-1zM25 2h1v1h-1zM26 0h1v3h-1zM28 0h1v5h-1zM29 0h1v1h-1zM29 2h1v1h-1zM30 0h1v1h-1z"/>
+<path transform="translate(33 52)" fill="#97ffd5" d="M0 0h1v5h-1zM1 1h1v1h-1zM2 2h1v1h-1zM3 0h1v5h-1zM5 0h1v2h-1zM6 2h1v3h-1zM7 0h1v2h-1zM9 1h1v3h-1zM10 0h1v1h-1zM10 4h1v1h-1zM11 0h1v1h-1zM11 4h1v1h-1zM16 0h1v3h-1zM17 2h1v1h-1zM18 0h1v5h-1zM20 1h1v1h-1zM20 4h1v1h-1zM21 0h1v5h-1zM22 4h1v1h-1zM24 0h1v3h-1zM25 0h1v1h-1zM25 2h1v1h-1zM26 0h1v3h-1zM28 0h1v5h-1zM29 0h1v1h-1zM29 2h1v1h-1zM30 0h1v1h-1z"/>
 <path fill="#9299f8" opacity=".06" d="M10 64h52h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H0V79h1v-1h1v-2h1v-1h1v-2h1v-1h1v-2h1v-1h1v-2h1v-1h1v-2zM0 99h26h-1v1h-2v1h-1v1h-1v1h-2v1h-1v1h-2v1h-1v1h-1v1h-2v1h-1v1h-1v1h-2v1h-1v1h-2v1h-1v1H0z"/>
 <path fill="#111225" d="M154 0h2v1h2v1h2v1h2v1h2v1h2v1h2v1h3v1h3v1h4v1h8V9h5V8h4V7h3V6h3V5h2V4h2V3h2V2h1V1h1V0h2v1h-1v1h-1v1h-1v1h-2v1h-2v1h-2v1h-3v1h-3v1h-4v1h-5v1h-10v-1h-4V9h-3V8h-3V7h-2V6h-2V5h-2V4h-2V3h-2V2h-2V1h-1z"/>
 <defs><g id="bulb-glow"><g transform="translate(0 4)" fill="#ffbf6a" fill-opacity="0.06"><path d="M-1 0h2V1H-1zM-1 0h2V-1H-1z"/><path d="M-2 0h4V1H-2zM-2 0h4V-1H-2zM-1 1h2V2H-1zM-1 -1h2V-2H-1z"/><path d="M-4 0h8V2H-4zM-4 0h8V-2H-4zM-3 2h6V3H-3zM-3 -2h6V-3H-3zM-2 3h4V4H-2zM-2 -3h4V-4H-2z"/><path d="M-5 0h10V2H-5zM-5 0h10V-2H-5zM-4 2h8V4H-4zM-4 -2h8V-4H-4zM-2 4h4V5H-2zM-2 -4h4V-5H-2z"/><path d="M-6 0h12V2H-6zM-6 0h12V-2H-6zM-5 2h10V4H-5zM-5 -2h10V-4H-5zM-4 4h8V5H-4zM-4 -4h8V-5H-4zM-2 5h4V6H-2zM-2 -5h4V-6H-2z"/><path d="M-7 0h14V3H-7zM-7 0h14V-3H-7zM-6 3h12V4H-6zM-6 -3h12V-4H-6zM-5 4h10V5H-5zM-5 -4h10V-5H-5zM-4 5h8V6H-4zM-4 -5h8V-6H-4zM-3 6h6V7H-3zM-3 -6h6V-7H-3z"/></g></g></defs>
