@@ -153,11 +153,14 @@ export function project({stars, languages}) {
 <text class="mono" x="883" text-anchor="end">${format(stars)}</text>
 <path fill="#ffd278" d="M904 -17l3 7h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z"/>` : '',
     lines: [
-      'Built a workflow engine for Spring Boot. After a crash,',
-      'workers resume from checkpoints saved in PostgreSQL.',
-      'In a sequential workflow benchmark, durque',
-      'delivered 88% higher throughput and',
-      '22% lower p99 latency than DBOS Direct.',
+      'A PostgreSQL-based distributed workflow engine designed',
+      'to be embedded directly into Spring Boot applications.',
+      'Supports automatic crash recovery, distributed worker',
+      'coordination, and durable checkpoints, allowing',
+      'interrupted workflows to resume from their last saved state.',
+      'Achieved 88% higher throughput and 22% lower',
+      'p99 completion latency than DBOS Direct in a',
+      'custom benchmark of sequential workflows.',
     ],
   });
 }
