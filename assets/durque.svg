@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="378" viewBox="0 0 960 378" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="288" viewBox="0 0 960 288" role="img">
 <title>Featured project: durque</title>
-<rect x="1" y="-16" width="958" height="410" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
+<rect x="1" y="-16" width="958" height="320" rx="16" fill="#141d2b" stroke="#2b374c" stroke-width="2"/>
 <style>
   text {font: 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #d4ddeb}
   .title {font-size: 36px; font-weight: 750; fill: #edf4ff}
@@ -8,7 +8,7 @@
 </style>
 <path stroke="#2b374c" stroke-width="2" d="M38 1H922"/>
 <g transform="translate(0 30)">
-<g transform="translate(38 88)">
+<g transform="translate(38 43)">
   <rect width="144" height="144" fill="#1a3052" rx="10"/>
   <defs><g id="slab" transform="scale(3)" shape-rendering="crispEdges">
     <path fill="#2465ad" d="M8 8h32v5h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-4v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1H8z"/>
@@ -24,15 +24,12 @@
 </g>
 <text class="title" x="212" y="26">durque</text>
 <path fill="none" stroke="#76e6aa" stroke-width="4" d="M890 27l24-24m-22 0h22v22"/>
-<text x="213" y="65">A PostgreSQL-based distributed workflow engine designed</text>
-<text x="213" y="95">to be embedded directly into Spring Boot applications.</text>
-<text x="213" y="125">Supports automatic crash recovery, distributed worker</text>
-<text x="213" y="155">coordination, and durable checkpoints, allowing</text>
-<text x="213" y="185">interrupted workflows to resume from their last saved state.</text>
-<text x="213" y="215">Achieved 88% higher throughput and 22% lower</text>
-<text x="213" y="245">p99 completion latency than DBOS Direct in a</text>
-<text x="213" y="275">custom benchmark of sequential workflows.</text>
-<g transform="translate(0 315)">
+<text x="213" y="65">A PostgreSQL-based distributed workflow engine for</text>
+<text x="213" y="95">Spring Boot. Supports automatic crash recovery,</text>
+<text x="213" y="125">distributed worker coordination, and durable checkpoints.</text>
+<text x="213" y="155">Achieved 88% higher throughput and 22% lower p99</text>
+<text x="213" y="185">completion latency than DBOS Direct on sequential workflows.</text>
+<g transform="translate(0 225)">
 <circle cx="221" cy="-6" r="8" fill="#ef995e"/><text class="mono" x="239">Java · Spring Boot · PostgreSQL</text>
 </g>
 </g>
