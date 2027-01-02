@@ -1,4 +1,4 @@
-![Luke Xu’s pixel studio. Soup, a Bernese mountain dog, sleeps while my recent commits scroll across the monitor.](https://raw.githubusercontent.com/lukexu-0/lukexu-0/main/assets/room.svg?v=6c186bff8e56bf4e)
+![Luke Xu’s pixel studio. Soup, a Bernese mountain dog, sleeps while my recent commits scroll across the monitor.](https://raw.githubusercontent.com/lukexu-0/lukexu-0/main/assets/room.svg?v=332a0b2044f4c326)
 
 ![Hi! I'm Luke, a junior at NYU studying computer science. I'm interested in backend engineering and applied AI. I enjoy building APIs, designing and implementing business logic, and working on distributed systems. I'm also passionate about building AI agents to reduce human workloads and improve productivity.](https://raw.githubusercontent.com/lukexu-0/lukexu-0/main/assets/about.svg?v=b1a8f3a93712d372)
 
